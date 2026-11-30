@@ -4,6 +4,16 @@
 - Plugin is now its own plugin: folder `spinedcard.koplugin`, internal name `spinedcard`, shown as "Spined Card" in the plugin list, the Tools menu, the sleep-screen list and the About screen.
 - The updater now uses `spinedcard.koplugin` and its own user-agent, so store front / plugin managers no longer match it to the original Book card.
 - Internal setting names, cache and gesture action are unchanged, so settings carry over. Do not run it together with the original Book card.
+- The screensaver now uses `spinedcard.koplugin` and its own user-agent, so store front / plugin managers no longer match it to the original Book card.
+- The **cover now follows night mode** (previously, it stayed natural).
+- The **cover edge** is configurable: **Off** (no edge), **Thin** (page line), **Thick** (2 x page line).
+- The **progress bookmark** now follows night mode.
+- The **cover now follows night mode** (previously, it stayed natural).
+- The **cover edge** is configurable: **Off** (no edge), **Thin** (page line), **Thick** (2 x page line).
+- The **progress bookmark** now follows night mode.
+- The **cover now follows night mode** (previously, it stayed natural).
+- The **cover edge** is configurable: **Off** (no edge), **Thin** (page line), **Thick** (2 x page line).
+- The **progress bookmark** now follows night mode.
 
 ## 1.0.0 — first release of Spined Card
 Forked from Book card 1.7.8 (peterboda236); this project starts its own numbering at 1.0.0.
