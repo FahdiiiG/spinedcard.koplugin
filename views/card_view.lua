@@ -1190,11 +1190,12 @@ function M.build(card, opts)
                 local quote_gap_w = S(6)
                 local text_w = quote_max_w - quote_bar_w - quote_gap_w
                 local base_qname = Fonts.getName("quote") or Fonts.getDefaultName("quote") or "NotoSans-Regular.ttf"
+                local q_unit_size = Fonts.getUnitSize("quote")
                 local quote_faces = {
                     regular = quote_face,
-                    italic = Fonts.getQuoteItalicFace(quote_face.size),
-                    bold = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-Bold."), quote_face.size),
-                    bold_italic = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-BoldItalic."), quote_face.size),
+                    italic = Fonts.getQuoteItalicFace(q_unit_size),
+                    bold = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-Bold."), q_unit_size),
+                    bold_italic = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-BoldItalic."), q_unit_size),
                 }
                 local function newQuoteBox(txt, n_lines, format_info)
                     local fg = wallpaper_bg and Blitbuffer.COLOR_BLACK or quote_color
