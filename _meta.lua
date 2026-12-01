@@ -22,5 +22,5 @@ return {
     name = "spinedcard",
     fullname = _("Spined Card"),
     description = pickDescription(),
-    version = "1.0.2",
+    version = "1.0.3",
 }

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3
+- **Inline mixed-style quotes (Option A)**:
+  - Added `widgets/richtextbox.lua` (`RenderText`-based inline rich-text renderer) for mixed regular, italic, and bold text on the same line with word-wrapping and `max_lines` ellipsis truncation.
+  - Added `lib/highlight_formatter.lua` to capture `formatted_html` on new EPUB highlights (`Capture formatting in new highlights`) plus additive *"Refresh existing highlights"* backfill; propagated `quote_formats` across all in-book and file-manager paths.
+  - Added **Mixed format text (custom italic font)** toggle and **Italic font** picker under **Fonts → Highlighted quote**.
+- **Quote & chapter line styling**:
+  - Added **Quote style** (`Regular` / `Italic`) and **Chapter line style** (`Italic` / `Regular`) under **Card elements → Highlighted quote**.
+  - Added dedicated **Chapter line** font role under **Appearance → Fonts**.
+- **Appearance → Presets**: Added 4 built-in presets (*Full Card*, *Minimal Cover + Strip*, *Quotes Focus*, *Centered Showcase*) plus **Save current layout…**, **Load custom layout**, and **Delete custom layout**.
+- **Real book cover refinements**:
+  - Added **Spine style** (`Cover-tinted`, `Classic dark`, `Banded spine`) under **Real book cover → Spine**.
+  - Fixed silhouette drop shadow (single gray shadow with top-right & 30° bottom-left slants, zero corner gap, no duplicate `CoverFrame.Shadow`), clamped top-right page lines inside rounded corners, wired **Rounded cover corners** into Real Book, and grayed out **Cover border** when Real Book is active.
+- **Translations & tests**: Translated all UI strings across all 9 `locale/*.po` files, added translatable `%1 #%2` series format, and expanded `tests/run_tests.lua` (66 passed, 0 failed).
+
 ## 1.0.2
 - **Centered layout**: Added the two-line progress strip and five-star rating below the cover in the centered layout (previously side layout only).
 - **File-manager sleep**: Preserved cached chapter page progress (`chapter_pages_read`, `chapter_pages_total`, `chapter_pages_left`) when rebuilding from file-manager sleep.

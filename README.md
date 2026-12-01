@@ -314,8 +314,9 @@ Prefixes: `bookcard_show_progress_strip`, `bookcard_show_rating`, `bookcard_real
 
 ## Known limitations
 
-- **Translations:** all new UI strings are present in `locale/*.po`, though non-English `.po` files still need translated `msgstr` entries (currently falling back to English). Pull requests with translations are welcome.
-- **Series format:** the series line no longer goes through the translatable `{series} / #{index}` template, so a translated series template is ignored.
+- **Translations:** all UI strings are translated across all 9 `locale/*.po` files (`de`, `en`, `es`, `fr`, `hu`, `pt_BR`, `pt_PT`, `uk`, `zh_CN`). Pull requests with improvements are welcome.
+- **Real-book cover** respects **Rounded cover corners** and **Cover shadow** (drawing a single silhouette shadow with slanted edges when enabled).
+- **Series format:** uses the translatable `%1 #%2` template.
 - **Chapter numbers:** none are shown by design.
 - **Strip duplicates stats:** the strip's pages/percentage partly repeat the right-hand Progress and Pages statistics; turn the strip off if you prefer one or the other.
 - **Reserved quote space:** side-layout only; the centered layout still sizes the cover around the quote, though both layouts now show the progress strip and star rating.
