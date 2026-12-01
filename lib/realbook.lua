@@ -405,45 +405,58 @@ local function render(cover_bb, box_w, box_h, opts)
     local base = max(ot, page_thick)
     local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
 
-    -- Silhouette drop shadow behind the cover body only:
-    -- - Top-right tapers in smoothly from (cover_x + cover_w, cover_y + soff)
-    --   so no grey line sticks upward past the rounded top-right corner.
-    -- - Bottom-left slants inward from (cover_x, cover_y + cover_h) so no
-    --   flat horizontal bar sticks out under the angled spine.
+    -- Soft silhouette drop shadow behind the cover body only:
+    -- Uses a 2-step light-grey fade (so it reads as a soft shadow, not a 2nd
+    -- border) and tapers cleanly to 0 px at both the top-right curve and the
+    -- bottom-left spine junction (no protruding tips).
     if soff > 0 then
-        local sc = opts.shadow_color or C("GRAY_7")
+        local inner_c = C("GRAY_B")
+        local outer_c = C("GRAY_D")
         if follow and night then
-            sc = sc.invert and sc:invert() or Blitbuffer.Color8(0xFF - (sc.a or 0))
+            inner_c = inner_c.invert and inner_c:invert() or Blitbuffer.Color8(0xFF - (inner_c.a or 0))
+            outer_c = outer_c.invert and outer_c:invert() or Blitbuffer.Color8(0xFF - (outer_c.a or 0))
         end
         local sx = cover_x + soff
         local sy = cover_y + soff
         local scx = sx + cover_w - r
         local scy_tr = sy + r
         local scy_br = sy + cover_h - 1 - r
-        -- Right-side vertical shadow body (starts below the top-right curve
-        -- at sy + r and tapers smoothly out to soff px)
+        local half_s = max(1, floor(soff / 2))
+
+        local function paintShadowSpan(x0, y0, len, thickness, is_horiz)
+            if len <= 0 or thickness <= 0 then return end
+            local t1 = min(half_s, thickness)
+            local t2 = thickness - t1
+            if is_horiz then
+                bb:paintRect(x0, y0, len, t1, inner_c)
+                if t2 > 0 then bb:paintRect(x0, y0 + t1, len, t2, outer_c) end
+            else
+                bb:paintRect(x0, y0, t1, len, inner_c)
+                if t2 > 0 then bb:paintRect(x0 + t1, y0, t2, len, outer_c) end
+            end
+        end
+
+        -- Right-side vertical shadow (tapers 1..soff px below top-right curve)
         for y_row = scy_tr, scy_br do
             local lead = min(soff, y_row - scy_tr + 1)
-            local rx_end = cover_x + cover_w - 1 + lead
-            local rx_start = cover_x + cover_w - r
-            if rx_end >= rx_start then
-                bb:paintRect(rx_start, y_row, rx_end - rx_start + 1, 1, sc)
-            end
+            local rx_start = cover_x + cover_w
+            paintShadowSpan(rx_start, y_row, 1, lead, false)
         end
         -- Rounded bottom-right corner of shadow
         for dy = 0, r do
             local dx = min(r - 1, floor(math.sqrt(max(0, r * r - dy * dy)) + 0.5))
             if dx > 0 then
-                bb:paintRect(scx, scy_br + dy, dx + 1, 1, sc)
+                bb:paintRect(scx, scy_br + dy, dx + 1, 1, inner_c)
             end
         end
-        -- Bottom horizontal shadow strip (slanted at 30 deg, parallel to spine)
+        -- Bottom horizontal shadow (meets spine at cover_x, tapers 1..soff px)
         for dy_bot = 0, soff - 1 do
             local y_row = cover_y + cover_h + dy_bot
-            local lx = cover_x + floor((dy_bot + 1) * 1.732)
+            local lx = cover_x + dy_bot
             local rx = scx - 1
             if rx >= lx then
-                bb:paintRect(lx, y_row, rx - lx + 1, 1, sc)
+                local c = dy_bot < half_s and inner_c or outer_c
+                bb:paintRect(lx, y_row, rx - lx + 1, 1, c)
             end
         end
     end
