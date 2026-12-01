@@ -84,6 +84,11 @@ Android note (inherited from the original): KOReader's own sleep screen only app
 - **Progress bar inside the Progress stat.**
 - **New icons**: `authors`, `series`, `star`, `star_outline`.
 - **Night-mode awareness** for everything new (cover stays natural, the rest follows the theme), plus a dedicated dark-card spine and edge.
+- **Inline mixed-style quotes**: captures `<i>`/`<em>`/`<b>`/`<strong>` from EPUB highlights (`lib/highlight_formatter.lua`) and renders regular, italic, and bold text inline via `widgets/richtextbox.lua`, both in-book and from the file manager, with an optional two-font **Mixed format text** custom italic font.
+- **Quote & chapter line styling**: **Quote style** (`Regular` / `Italic`), **Chapter line style** (`Italic` / `Regular`), and a dedicated **Chapter line** font role under **Fonts**.
+- **Appearance → Presets**: 4 built-in presets plus saving, loading, and deleting custom layout presets.
+- **Extra spine styles**: *Cover-tinted*, *Classic dark*, and *Banded spine*.
+- **Centered layout**: now also supports the two-line progress strip and five-star rating.
 
 ### Changed
 - Stat cells: **underlined label on top, value below, left-aligned** (the original was value on top, label below, right-aligned).
@@ -140,18 +145,20 @@ Toggle: **Card elements → Show rating** (default on).
 - **Series:** always one line, with a *series* icon, same shrink rule. The index is zero-padded: `Series Name #01`; fractional indexes become `#00.70`. If the icons fail to load the text still shows.
 
 ### Highlighted quotes
-Under **Card elements → Highlighted quote**: *Show quote* (off by default, as in the original) and *Maximum lines*.
+Under **Card elements → Highlighted quote**: *Show quote* (off by default, as in the original), *Maximum lines*, *Quote style* (`Regular (default)` / `Italic`), *Chapter line style* (`Italic (default)` / `Regular`), *Capture formatting in new highlights* (on by default), and *Refresh existing highlights*.
 
 - **Maximum lines:** quick picks **1–5**, plus **Custom (1–10)**. Anything above 10 is saved as 10; below 1 becomes 1. A previously saved value is honoured.
+- **Mixed-style quotes:** when an EPUB highlight contains `<i>`, `<em>`, `<b>`, or `<strong>`, it is captured at highlight time (or backfilled additively via *Refresh existing highlights*) into the book's `.sdr` sidecar and rendered inline on the same line via `widgets/richtextbox.lua` — both from inside a book and from the file manager.
+- **Fonts → Highlighted quote:** includes **Mixed format text (custom italic font)**. When off (uniform), italic segments use the italic variant of your chosen quote font; when on, you can pick a separate **Italic font**.
 - **How quotes are chosen:** the book's highlights are collected into a pool of up to 25 in random order. The card measures each at the real width and tries 40 random combinations, keeping the one that leaves the fewest empty lines inside your chosen number of lines. Only **whole quotes** go in a combination, so when several quotes are shown none ends in "…".
 - **If no single quote fits** your limit, one quote is shown, cut off with "…" on its last line. No quote is ever dropped just because of lack of room.
 - **Reading order:** when several are shown they are ordered by position in the book (earliest first).
-- **Layout:** each quote has its own left bar, with a gap between quotes. Quote text is regular (not italic) and justified.
+- **Layout:** each quote has its own left bar, with a gap between quotes. Quote text defaults to **Regular** (toggleable to **Italic**) and is justified.
 - **Re-picked** every time the card is built, so the selection changes between sleeps.
 - **Reserved space (side layout):** with *Show quote* on, the cover, strip, stats, rating and title block are sized to always leave room for exactly the number of lines you picked (+ the gap above), whether or not the book has quotes. Choosing 8 reserves 8 lines; only 10 reserves 10. With *Show quote* off nothing is reserved. If there is still not enough room below the title block, the quote is rebuilt with fewer lines (at least one). In the **centered** layout the quote still shrinks the cover as in the original.
 
 ### Chapter line
-Under each quote, one line reading `Chapter: <name>`, in **italic**, **underlined**, in the same quote colour, sharing the quote's left bar.
+Under each quote, one line reading `Chapter: <name>`, defaulting to **Italic** (toggleable to **Regular** under *Chapter line style*) and configurable independently under **Appearance → Fonts → Chapter line**, underlined, in the same quote colour, sharing the quote's left bar.
 - The chapter **name** comes from the highlight itself. **No chapter number is shown** — a leading `Chapter 7 -`, `7.` or `Chapter 07:` is stripped from the name. If a title is nothing but a number it is shown as it is (`Chapter: 7`).
 - It takes about one extra line of the quote space, which is counted when the combination of quotes is chosen.
 - It is skipped when the line limit is 1 (no room).
@@ -219,7 +226,20 @@ All paths start at **Tools → Spined Card**. "Default" is the out-of-the-box va
 | **Real book cover** | on | New. Submenu — see below |
 | Highlighted quote → Show quote | off | |
 | Highlighted quote → **Maximum lines** | 2 | 1–5 quick picks + **Custom (1–10)**; >10 becomes 10 |
+| Highlighted quote → **Quote style** | Regular | Regular · Italic |
+| Highlighted quote → **Chapter line style** | Italic | Italic · Regular |
+| Highlighted quote → **Capture formatting in new highlights** | on | Captures EPUB `<i>`/`<em>`/`<b>`/`<strong>` |
+| Highlighted quote → **Refresh existing highlights** | — | Additive backfill for existing highlights |
 | Statistics rows | — | unchanged (show/hide, order, separators, reading goals). Rating is **not** a stats row |
+
+### Appearance
+| Setting | Default | Notes |
+|---|---|---|
+| **Presets** | — | *Full Card*, *Minimal Cover + Strip*, *Quotes Focus*, *Centered Showcase*, plus **Save current layout…**, **Load custom layout**, **Delete custom layout** |
+| Cover → Rounded cover corners | on | Applies to both plain and Real book covers |
+| Cover → Cover border | on | Active when Real book cover is off (otherwise use *Cover edge*) |
+| Fonts → **Chapter line** | NotoSans-Italic @ 15 | Independent font & size for `Chapter: Name` |
+| Fonts → Highlighted quote → **Mixed format text** | off | Enables separate **Italic font** picker |
 
 ### Card elements → Real book cover
 | Group | Setting | Default | Range / choices |
@@ -228,6 +248,7 @@ All paths start at **Tools → Spined Card**. "Default" is the out-of-the-box va
 | (top) | Follow night mode | on | |
 | Spine | Spine width | 100 % | 100–200 % |
 | Spine | Spine text | Title | Title · Author - Title · Title - Author · File name |
+| Spine | **Spine style** | Cover-tinted | Cover-tinted · Classic dark · Banded spine |
 | Spine | Font face | Noto Serif Bold Italic | 21 faces: Noto Serif/Sans (regular, bold, italic, bold italic), Free Serif/Sans, Droid Sans Mono, Noto Naskh Arabic, Noto Sans Arabic UI, Bengali UI, CJK SC, Devanagari UI, Symbols |
 | Spine | Font size | 16 | 10–24 |
 | Spine | Text lean | 30 % | 0–100 % |
