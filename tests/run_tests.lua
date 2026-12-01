@@ -173,5 +173,29 @@ local rtb = RichTextBox:new{
 }
 assert_eq(rtb:getSize().h, 40, "RichTextBox truncates to max_lines=2 (40px)")
 
+-- 6. Validate all 9 locale .po files (non-empty msgstr and matching placeholders)
+local locales = { "de", "en", "es", "fr", "hu", "pt_BR", "pt_PT", "uk", "zh_CN" }
+local function extract_placeholders(s)
+    local out = {}
+    for ph in s:gmatch("%%%%?[0-9]*[ds]") do out[#out + 1] = ph end
+    return table.concat(out, ",")
+end
+for _, lang in ipairs(locales) do
+    local f = assert(io.open("locale/" .. lang .. ".po", "r"))
+    local content = f:read("*a")
+    f:close()
+    local empty_count, mismatch_count = 0, 0
+    for msgid, msgstr in content:gmatch('msgid "([^\n]+)"\nmsgstr "([^\n]*)"') do
+        if msgstr == "" then
+            empty_count = empty_count + 1
+        elseif extract_placeholders(msgid) ~= extract_placeholders(msgstr) then
+            mismatch_count = mismatch_count + 1
+            io.stderr:write(string.format("Placeholder mismatch in %s.po: %s -> %s\n", lang, msgid, msgstr))
+        end
+    end
+    assert_eq(empty_count, 0, lang .. ".po has zero empty msgstr")
+    assert_eq(mismatch_count, 0, lang .. ".po placeholders match")
+end
+
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

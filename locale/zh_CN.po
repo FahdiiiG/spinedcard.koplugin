@@ -953,7 +953,7 @@ msgid "Spined Card update available: v"
 msgstr "有可用的 Spined Card 更新：v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
-msgstr ""
+msgstr "同时复制到共享文件夹\xE2\x80\xA6"
 
 msgid "Show progress under cover"
 msgstr "在封面下方显示进度"

@@ -107,7 +107,7 @@ msgid "Cached data cleared."
 msgstr "Кешовані дані очищено."
 
 msgid "No book data yet. Open a book and read a few pages first."
-msgstr ""
+msgstr "Ще немає даних про книгу. Спочатку відкрийте книгу та прочитайте кілька сторінок."
 "Даних про книгу ще немає. Спочатку відкрийте книгу і прочитайте кілька "
 "сторінок."
 
@@ -739,7 +739,7 @@ msgid "When the card is dark, draw the cover frame in near-black instead of whit
 msgstr "Коли картка темна, малює рамку обкладинки майже чорною замість білої, щоб вона була непомітною. Потрібна увімкнена «Рамка обкладинки»."
 
 msgid "Enter a hex color code (e.g. #1E90FF), the way KOReader expects it. Leave empty to follow the card's usual background/theme color."
-msgstr ""
+msgstr "Введіть шістнадцятковий код кольору (напр., #1E90FF), як очікує KOReader. Залиште порожнім для стандартного кольору фону/теми."
 
 msgid "%d lines"
 msgstr "%d рядків"
@@ -1009,10 +1009,10 @@ msgid "Spined Card update available: v"
 msgstr "Доступне оновлення Spined Card: v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
-msgstr ""
+msgstr "Також копіювати до спільної теки\xE2\x80\xA6"
 
 msgid "Image will also be copied to:\n{path}\n\nOn Android, point your system wallpaper picker (or a wallpaper-changer app) at this folder."
-msgstr ""
+msgstr "Зображення також буде скопійовано до:\n{path}\n\nНа Android вкажіть цю теку у виборі шпалер або програмі зміни шпалер."
 
 msgid "Show progress under cover"
 msgstr "Показувати прогрес під обкладинкою"
@@ -1027,7 +1027,7 @@ msgid "Values above the maximum are set to the maximum."
 msgstr "Значення понад максимум встановлюються на максимум."
 
 msgid "A sleep screen with a reading summary card: cover, reading time, progress, pace and streak."
-msgstr ""
+msgstr "Екран сну з карткою підсумку читання: обкладинка, час читання, прогрес, темп і серія."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"

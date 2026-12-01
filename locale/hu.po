@@ -953,7 +953,7 @@ msgid "Spined Card update available: v"
 msgstr "Spined Card-frissítés érhető el: v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
-msgstr ""
+msgstr "Másolás megosztott mappába is\xE2\x80\xA6"
 
 msgid "Show progress under cover"
 msgstr "Haladás megjelenítése a borító alatt"

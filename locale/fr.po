@@ -953,7 +953,7 @@ msgid "Spined Card update available: v"
 msgstr "Mise à jour Spined Card disponible : v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
-msgstr ""
+msgstr "Copier aussi dans un dossier partagé\xE2\x80\xA6"
 
 msgid "Show progress under cover"
 msgstr "Afficher la progression sous la couverture"
