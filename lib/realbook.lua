@@ -409,11 +409,13 @@ local function render(cover_bb, box_w, box_h, opts)
     -- Starts flush at the top-right page/cover junction (slanted down-right),
     -- wraps seamlessly around the rounded bottom-right corner (no white gap,
     -- no 2nd border), and slants parallel to the 30-deg spine at bottom-left.
+    local shadow_sc = nil
     if soff > 0 then
         local sc = C("GRAY_A")
         if follow and night then
             sc = sc.invert and sc:invert() or Blitbuffer.Color8(0xFF - (sc.a or 0))
         end
+        shadow_sc = sc
         local cx_r = cover_x + cover_w - r
         local cy_br = cover_y + cover_h - 1 - r
         -- Top-right slant (starts at cover_y) down to cy_br
@@ -486,11 +488,11 @@ local function render(cover_bb, box_w, box_h, opts)
             local erase_len = right_edge - erase_start + 1
             local row_tr = cy_tr - dy
             if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_tr, ring_len, 1, edge_color) end
-            if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, bg) end
+            if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, shadow_sc or bg) end
             if dy > 0 then
                 local row_br = cy_br + dy
                 if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_br, ring_len, 1, edge_color) end
-                if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, bg) end
+                if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, shadow_sc or bg) end
             end
         end
     end
