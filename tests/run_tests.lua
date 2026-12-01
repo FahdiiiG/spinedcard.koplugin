@@ -104,5 +104,30 @@ assert_eq(RealBook._numLines(1000), 7, "numLines(1000) -> tier 7")
 assert_eq(RealBook._numLines(12000), 11, "numLines(12000) -> tier 11")
 assert_eq(RealBook._numLines(12001), 12, "numLines(12001) -> tier 12")
 
+-- 4. Test Fonts.resolveStyledName & chapter_line default
+local stub_widget = { extend = function(_, t) return t end, new = function(_, t) return t end }
+package.preload["ui/widget/checkbutton"] = function() return stub_widget end
+package.preload["ui/widget/confirmbox"] = function() return stub_widget end
+package.preload["ui/widget/container/framecontainer"] = function() return stub_widget end
+package.preload["ui/widget/horizontalspan"] = function() return stub_widget end
+package.preload["ui/widget/container/inputcontainer"] = function() return stub_widget end
+package.preload["ui/widget/container/leftcontainer"] = function() return stub_widget end
+package.preload["ui/widget/sortwidget"] = function() return stub_widget end
+package.preload["ui/widget/spinwidget"] = function() return stub_widget end
+package.preload["ui/widget/verticalspan"] = function() return stub_widget end
+package.preload["ui/uimanager"] = function() return {} end
+package.preload["ui/size"] = function() return { padding = { default = 10 }, line = { thin = 1 } } end
+package.preload["device"] = function() return { screen = { scaleBySize = function(_, n) return n end } } end
+
+local Fonts = assert(loadfile("lib/fonts.lua"))({
+    Prefs = StubPrefs,
+    Locale = { _ = function(s) return s end },
+})
+assert_eq(Fonts.getDefaultName("chapter_line"), "NotoSans-Italic.ttf", "chapter_line default font")
+assert_eq(Fonts.resolveStyledName("NotoSans-Regular.ttf", true), "NotoSans-Italic.ttf", "Regular -> Italic")
+assert_eq(Fonts.resolveStyledName("NotoSans-Italic.ttf", false), "NotoSans-Regular.ttf", "Italic -> Regular")
+assert_eq(Fonts.resolveStyledName("NotoSerif-Bold.ttf", true), "NotoSerif-BoldItalic.ttf", "Bold -> BoldItalic")
+assert_eq(Fonts.resolveStyledName("CustomFont.ttf", true), "CustomFont-Italic.ttf", "Custom -> Custom-Italic")
+
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

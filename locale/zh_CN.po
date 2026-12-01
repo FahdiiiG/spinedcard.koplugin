@@ -969,3 +969,72 @@ msgstr "超过最大值的值将被设为最大值。"
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "章节行"
+
+msgid "Spine style"
+msgstr "书脊样式"
+
+msgid "Cover-tinted (default)"
+msgstr "随封面着色（默认）"
+
+msgid "Classic dark"
+msgstr "经典深色"
+
+msgid "Banded spine"
+msgstr "带条纹书脊"
+
+msgid "Italic (default)"
+msgstr "斜体（默认）"
+
+msgid "Regular"
+msgstr "常规"
+
+msgid "Regular (default)"
+msgstr "常规（默认）"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Quote style"
+msgstr "引文样式"
+
+msgid "Chapter line style"
+msgstr "章节行样式"
+
+msgid "Full Card (default)"
+msgstr "完整卡片（默认）"
+
+msgid "Minimal Cover + Strip"
+msgstr "极简：封面 + 进度条"
+
+msgid "Quotes Focus"
+msgstr "引文优先"
+
+msgid "Centered Showcase"
+msgstr "居中展示"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "保存当前布局\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "保存布局预设"
+
+msgid "My layout"
+msgstr "我的布局"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "删除已保存的布局 \"%s\"？"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Load custom layout"
+msgstr "加载自定义布局"
+
+msgid "Delete custom layout"
+msgstr "删除自定义布局"
+
+msgid "Presets"
+msgstr "预设"

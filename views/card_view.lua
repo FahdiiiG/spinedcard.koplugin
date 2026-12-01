@@ -104,6 +104,8 @@ M.SETTING_QUOTE_LINES  = "bookcard_quote_max_lines"      -- 1..10, default 2 - m
 M.QUOTE_LINES_DEFAULT  = 2
 M.QUOTE_LINES_OPTIONS  = { 1, 2, 3, 4, 5 }      -- quick picks; "Custom" accepts 1..QUOTE_LINES_MAX
 M.QUOTE_LINES_MAX      = 10
+M.SETTING_QUOTE_STYLE   = "bookcard_quote_style"          -- "regular" | "italic"
+M.SETTING_CHAPTER_STYLE = "bookcard_quote_chapter_style"  -- "italic" | "regular"
 
 function M.getQuoteMaxLines()
     local n = tonumber(Prefs.read(M.SETTING_QUOTE_LINES, M.QUOTE_LINES_DEFAULT))
@@ -1176,7 +1178,8 @@ function M.build(card, opts)
                 end
             end
             if #pool > 0 then
-                local quote_face = Fonts.getFace("quote", label_size)
+                local quote_italic = Prefs.read(M.SETTING_QUOTE_STYLE, "regular") == "italic"
+                local quote_face = Fonts.getStyledFace("quote", nil, quote_italic)
                 local quote_color = Colors.getColor("quote", author_color)
                 local quote_line_h = math.floor((1 + 0.3) * quote_face.size + 0.5)
                 local quote_bar_w = S(2)
@@ -1207,12 +1210,13 @@ function M.build(card, opts)
                 local area_h = quote_max_lines * quote_line_h
                 local function newChapterLine(name)
                     local label = "Chapter: " .. name
-                    local csize = Fonts.getUnitSize("quote")
+                    local chapter_italic = Prefs.read(M.SETTING_CHAPTER_STYLE, "italic") == "italic"
+                    local csize = Fonts.getUnitSize("chapter_line")
                     local ctext
                     repeat
                         ctext = TextWidget:new{
                             text = label,
-                            face = Fonts.getFaceByName("NotoSans-Italic.ttf", csize),
+                            face = Fonts.getStyledFace("chapter_line", csize, chapter_italic),
                             fgcolor = quote_color,
                         }
                         csize = csize - 1

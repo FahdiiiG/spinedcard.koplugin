@@ -969,3 +969,72 @@ msgstr "Werte über dem Maximum werden auf das Maximum gesetzt."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Kapitelzeile"
+
+msgid "Spine style"
+msgstr "Rückenstil"
+
+msgid "Cover-tinted (default)"
+msgstr "Cover-getönt (Standard)"
+
+msgid "Classic dark"
+msgstr "Klassisch dunkel"
+
+msgid "Banded spine"
+msgstr "Rücken mit Bändern"
+
+msgid "Italic (default)"
+msgstr "Kursiv (Standard)"
+
+msgid "Regular"
+msgstr "Normal"
+
+msgid "Regular (default)"
+msgstr "Normal (Standard)"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Quote style"
+msgstr "Zitatstil"
+
+msgid "Chapter line style"
+msgstr "Kapitelzeilen-Stil"
+
+msgid "Full Card (default)"
+msgstr "Vollständige Karte (Standard)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Minimal: Cover + Leiste"
+
+msgid "Quotes Focus"
+msgstr "Zitat-Fokus"
+
+msgid "Centered Showcase"
+msgstr "Zentrierte Ansicht"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Aktuelles Layout speichern\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Layout-Voreinstellung speichern"
+
+msgid "My layout"
+msgstr "Mein Layout"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Gespeichertes Layout \"%s\" löschen?"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Load custom layout"
+msgstr "Eigenes Layout laden"
+
+msgid "Delete custom layout"
+msgstr "Eigenes Layout löschen"
+
+msgid "Presets"
+msgstr "Voreinstellungen"

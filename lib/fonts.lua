@@ -65,33 +65,35 @@ local _ = Locale._
 -- Order the "Fonts" menu is built in; matches the Colors menu's KEY_ORDER
 -- (lib/colors.lua) role for role.
 local KEY_ORDER = {
-    "title", "author", "series", "quote", "stat_value", "stat_label", "bottom", "battery",
+    "title", "author", "series", "quote", "chapter_line", "stat_value", "stat_label", "bottom", "battery",
 }
 
 -- Defaults: NotoSans (regular/bold/italic and friends) for every role,
 -- instead of KOReader's generic "tfont"/"cfont" aliases.
 local DEFAULT_NAME = {
-    title      = "NotoSans-Bold.ttf",
-    author     = "NotoSans-Regular.ttf",
-    series     = "NotoSans-Bold.ttf",
-    quote      = "NotoSans-Regular.ttf",
-    stat_value = "NotoSans-Bold.ttf",
-    stat_label = "NotoSans-Regular.ttf",
-    bottom     = "NotoSans-Regular.ttf",
-    battery    = "NotoSans-Bold.ttf",
+    title        = "NotoSans-Bold.ttf",
+    author       = "NotoSans-Regular.ttf",
+    series       = "NotoSans-Bold.ttf",
+    quote        = "NotoSans-Regular.ttf",
+    chapter_line = "NotoSans-Italic.ttf",
+    stat_value   = "NotoSans-Bold.ttf",
+    stat_label   = "NotoSans-Regular.ttf",
+    bottom       = "NotoSans-Regular.ttf",
+    battery      = "NotoSans-Bold.ttf",
 }
 
 -- Fixed default sizes (also the spinner's starting point/"Default" value in
 -- the menu for these roles).
 local DEFAULT_SIZE = {
-    title      = 26,
-    author     = 18,
-    series     = 18,
-    quote      = 15,
-    stat_value = 24,
-    stat_label = 15,
-    bottom     = 15,
-    battery    = 15,
+    title        = 26,
+    author       = 18,
+    series       = 18,
+    quote        = 15,
+    chapter_line = 15,
+    stat_value   = 24,
+    stat_label   = 15,
+    bottom       = 15,
+    battery      = 15,
 }
 
 -- Spinner seed for roles without a fixed DEFAULT_SIZE (none at the moment;
@@ -236,6 +238,50 @@ function M.getFace(key, resolved_size)
     local face = buildFace(name, size)
     _face_cache[key] = { cache_key = cache_key, face = face }
     return face
+end
+
+-- Resolve a regular or italic variant filename for `font_name`.
+function M.resolveStyledName(font_name, want_italic)
+    if type(font_name) ~= "string" or font_name == "" then
+        return want_italic and "NotoSans-Italic.ttf" or "NotoSans-Regular.ttf"
+    end
+    if want_italic then
+        if Font and type(Font.getItalicVariantName) == "function" then
+            local ok, v = pcall(Font.getItalicVariantName, Font, font_name)
+            if ok and type(v) == "string" and v ~= "" then return v end
+        end
+        if font_name:match("%-BoldItalic%.") then return font_name end
+        if font_name:match("%-Italic%.") then return font_name end
+        if font_name:match("%-Bold%.") then return (font_name:gsub("%-Bold%.", "-BoldItalic.")) end
+        if font_name:match("%-Regular%.") then return (font_name:gsub("%-Regular%.", "-Italic.")) end
+        local base, ext = font_name:match("^(.+)%.([^%.]+)$")
+        if base and ext then return base .. "-Italic." .. ext end
+        return font_name
+    else
+        if font_name:match("%-BoldItalic%.") then return (font_name:gsub("%-BoldItalic%.", "-Bold.")) end
+        if font_name:match("%-Italic%.") then return (font_name:gsub("%-Italic%.", "-Regular.")) end
+        return font_name
+    end
+end
+
+-- Face for a role with explicit regular/italic preference, falling back to
+-- the role's configured font if the styled variant cannot be loaded.
+function M.getStyledFace(key, explicit_size, want_italic)
+    local base_name = M.getName(key) or DEFAULT_NAME[key]
+    local size = explicit_size or M.getSize(key) or DEFAULT_SIZE[key] or 14
+    size = math.max(3, math.floor((tonumber(size) or 14) + 0.5))
+    local styled = M.resolveStyledName(base_name, want_italic)
+    if styled ~= base_name then
+        local ck = styled .. "@" .. size
+        if not _at_cache[ck] then
+            local ok, face = pcall(Font.getFace, Font, styled, size)
+            if ok and face then
+                _at_cache[ck] = face
+            end
+        end
+        if _at_cache[ck] then return _at_cache[ck] end
+    end
+    return explicit_size and M.getFaceAt(key, size) or M.getFace(key, size)
 end
 
 -- Menu ---------------------------------------------------------------
@@ -544,8 +590,9 @@ function labelFor(key)
         title      = _("Title"),
         author     = _("Author"),
         series     = _("Series"),
-        quote      = _("Highlighted quote"),
-        stat_value = _("Statistics values"),
+        quote        = _("Highlighted quote"),
+        chapter_line = _("Chapter line"),
+        stat_value   = _("Statistics values"),
         stat_label = _("Statistics labels"),
         bottom     = _("Streak / reader type"),
         battery    = _("Battery percentage"),

@@ -969,3 +969,72 @@ msgstr "Valores acima do máximo são ajustados para o máximo."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Linha do capítulo"
+
+msgid "Spine style"
+msgstr "Estilo da lombada"
+
+msgid "Cover-tinted (default)"
+msgstr "Tonalizado pela capa (predefinição)"
+
+msgid "Classic dark"
+msgstr "Escuro clássico"
+
+msgid "Banded spine"
+msgstr "Lombada com faixas"
+
+msgid "Italic (default)"
+msgstr "Itálico (predefinição)"
+
+msgid "Regular"
+msgstr "Normal"
+
+msgid "Regular (default)"
+msgstr "Normal (predefinição)"
+
+msgid "Italic"
+msgstr "Itálico"
+
+msgid "Quote style"
+msgstr "Estilo da citação"
+
+msgid "Chapter line style"
+msgstr "Estilo da linha do capítulo"
+
+msgid "Full Card (default)"
+msgstr "Cartão completo (predefinição)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Mínimo: capa + barra"
+
+msgid "Quotes Focus"
+msgstr "Foco em citações"
+
+msgid "Centered Showcase"
+msgstr "Vista centrada"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Guardar esquema atual\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Guardar predefinição de esquema"
+
+msgid "My layout"
+msgstr "O meu esquema"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Eliminar esquema guardado \"%s\"?"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Load custom layout"
+msgstr "Carregar esquema personalizado"
+
+msgid "Delete custom layout"
+msgstr "Eliminar esquema personalizado"
+
+msgid "Presets"
+msgstr "Predefinições"

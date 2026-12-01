@@ -969,3 +969,72 @@ msgstr "Los valores superiores al máximo se ajustan al máximo."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Línea de capítulo"
+
+msgid "Spine style"
+msgstr "Estilo del lomo"
+
+msgid "Cover-tinted (default)"
+msgstr "Teñido de portada (predeterminado)"
+
+msgid "Classic dark"
+msgstr "Oscuro clásico"
+
+msgid "Banded spine"
+msgstr "Lomo con bandas"
+
+msgid "Italic (default)"
+msgstr "Cursiva (predeterminado)"
+
+msgid "Regular"
+msgstr "Normal"
+
+msgid "Regular (default)"
+msgstr "Normal (predeterminado)"
+
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Quote style"
+msgstr "Estilo de cita"
+
+msgid "Chapter line style"
+msgstr "Estilo de línea de capítulo"
+
+msgid "Full Card (default)"
+msgstr "Tarjeta completa (predeterminado)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Mínimo: portada + barra"
+
+msgid "Quotes Focus"
+msgstr "Enfoque en citas"
+
+msgid "Centered Showcase"
+msgstr "Vista centrada"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Guardar diseño actual\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Guardar preajuste de diseño"
+
+msgid "My layout"
+msgstr "Mi diseño"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "¿Eliminar diseño guardado \"%s\"?"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Load custom layout"
+msgstr "Cargar diseño personalizado"
+
+msgid "Delete custom layout"
+msgstr "Eliminar diseño personalizado"
+
+msgid "Presets"
+msgstr "Preajustes"

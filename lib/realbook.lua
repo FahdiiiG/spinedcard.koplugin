@@ -51,6 +51,7 @@ local M = {}
 local DEFAULTS = {
     -- spine
     spine_width_pct = 100,         -- 100..200
+    spine_style     = "tinted",    -- "tinted" | "classic_dark" | "banded"
     font_face       = "NotoSerifBI",
     font_size       = 16,          -- 10..24 (units)
     text_shear      = 30,          -- 0..100 ("text lean")
@@ -492,20 +493,39 @@ local function render(cover_bb, box_w, box_h, opts)
         local angle = down and 270 or 90
         local img_angle = down and 90 or 270
         -- The cover's own left strip, stretched to the label length and
-        -- rotated, tints the spine.
+        -- rotated, tints the spine (or solid dark for "classic_dark").
+        local spine_style = get("spine_style")
         local tmp = Blitbuffer.new(label_h, strip_w, bb_type)
-        local src = Blitbuffer.new(strip_w, cover_h, bb_type)
-        src:blitFrom(bb, 0, 0, cover_x, cover_y, strip_w, cover_h)
-        local stretched = src:scale(strip_w, label_h)
-        src:free()
-        local src_rot = stretched:rotatedCopy(img_angle)
-        stretched:free()
-        tmp:blitFrom(src_rot, 0, 0, 0, 0, label_h, strip_w)
-        src_rot:free()
+        if spine_style == "classic_dark" then
+            local solid = show_dark and painted(floor(get("dark_spine") / 100 * 255 + 0.5))
+                or (FLIP and 220 or 32)
+            tmp:paintRect(0, 0, label_h, strip_w, Blitbuffer.Color8(solid))
+            text_color = show_dark and text_color or (FLIP and C("BLACK") or C("WHITE"))
+            text_widget.fgcolor = text_color
+        else
+            local src = Blitbuffer.new(strip_w, cover_h, bb_type)
+            src:blitFrom(bb, 0, 0, cover_x, cover_y, strip_w, cover_h)
+            local stretched = src:scale(strip_w, label_h)
+            src:free()
+            local src_rot = stretched:rotatedCopy(img_angle)
+            stretched:free()
+            tmp:blitFrom(src_rot, 0, 0, 0, 0, label_h, strip_w)
+            src_rot:free()
 
-        local tone = spine_tone
-        tmp:blendRectRGB32(0, 0, label_h, strip_w,
-            Blitbuffer.ColorRGB32(tone, tone, tone, floor(get("alpha") / 100 * 255)))
+            local tone = spine_tone
+            tmp:blendRectRGB32(0, 0, label_h, strip_w,
+                Blitbuffer.ColorRGB32(tone, tone, tone, floor(get("alpha") / 100 * 255)))
+
+            if spine_style == "banded" then
+                local band_w = max(2, floor(strip_w * 0.08))
+                local band_top = cut_h_top + 6
+                local band_bot = label_h - cut_h_bot - 6 - band_w
+                if band_bot > band_top + band_w + 4 then
+                    tmp:paintRect(band_top, 0, band_w, strip_w, text_color)
+                    tmp:paintRect(band_bot, 0, band_w, strip_w, text_color)
+                end
+            end
+        end
 
         local text_only = CenterContainer:new{
             dimen = Geom:new{ w = label_h, h = strip_w },
@@ -720,6 +740,14 @@ function M.buildMenu(ctx)
                             textModeItem(_("Author - Title"), "author_title"),
                             textModeItem(_("Title - Author"), "title_author"),
                             textModeItem(_("File name"), "filename"),
+                        },
+                    },
+                    {
+                        text = _("Spine style"),
+                        sub_item_table = {
+                            radio(_("Cover-tinted (default)"), "spine_style", "tinted"),
+                            radio(_("Classic dark"), "spine_style", "classic_dark"),
+                            radio(_("Banded spine"), "spine_style", "banded"),
                         },
                     },
                     { text = _("Font face"), sub_item_table = face_items },

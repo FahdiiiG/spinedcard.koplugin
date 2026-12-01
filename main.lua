@@ -718,11 +718,220 @@ function BookCard:addToMainMenu(menu_items)
             dlg:onShowKeyboard()
         end,
     }
+    local function styleSubMenu(setting_key, default_val)
+        local function item(label, val)
+            return {
+                text = label,
+                checked_func = function()
+                    return Prefs.read(setting_key, default_val) == val
+                end,
+                keep_menu_open = true,
+                callback = function(touchmenu_instance)
+                    Prefs.save(setting_key, val)
+                    if touchmenu_instance and touchmenu_instance.updateItems then
+                        touchmenu_instance:updateItems()
+                    end
+                    updatePreview()
+                end,
+            }
+        end
+        if default_val == "italic" then
+            return { item(_("Italic (default)"), "italic"), item(_("Regular"), "regular") }
+        end
+        return { item(_("Regular (default)"), "regular"), item(_("Italic"), "italic") }
+    end
     local quote = {
         text = _("Highlighted quote"),
-        sub_item_table = { quote_toggle, quote_lines },
+        sub_item_table = {
+            quote_toggle,
+            quote_lines,
+            {
+                text = _("Quote style"),
+                sub_item_table = styleSubMenu(CardView.SETTING_QUOTE_STYLE, "regular"),
+            },
+            {
+                text = _("Chapter line style"),
+                sub_item_table = styleSubMenu(CardView.SETTING_CHAPTER_STYLE, "italic"),
+            },
+        },
         separator = true,
     }
+
+    local PRESET_KEYS = {
+        CardView.SETTING_LAYOUT,
+        CardView.SETTING_REAL_BOOK,
+        CardView.SETTING_PROGRESS_STRIP,
+        CardView.SETTING_RATING,
+        CardView.SETTING_BATTERY,
+        CardView.SETTING_STREAK,
+        CardView.SETTING_READER_TYPE,
+        CardView.SETTING_QUOTE,
+        CardView.SETTING_QUOTE_LINES,
+        CardView.SETTING_QUOTE_STYLE,
+        CardView.SETTING_CHAPTER_STYLE,
+        "bookcard_rb_spine_style",
+    }
+    local CUSTOM_PRESETS_KEY = "bookcard_custom_presets"
+    local function applyPresetValues(vals, touchmenu_instance)
+        for k, v in pairs(vals) do
+            Prefs.save(k, v)
+        end
+        if touchmenu_instance and touchmenu_instance.updateItems then
+            touchmenu_instance:updateItems()
+        end
+        updatePreview()
+    end
+    local function snapshotCurrentPreset()
+        local snap = {}
+        for _i, k in ipairs(PRESET_KEYS) do
+            snap[k] = Prefs.read(k, nil)
+        end
+        snap[CardView.SETTING_LAYOUT] = Prefs.read(CardView.SETTING_LAYOUT, "side")
+        snap[CardView.SETTING_REAL_BOOK] = Prefs.readBool(CardView.SETTING_REAL_BOOK, true)
+        snap[CardView.SETTING_PROGRESS_STRIP] = Prefs.readBool(CardView.SETTING_PROGRESS_STRIP, true)
+        snap[CardView.SETTING_RATING] = Prefs.readBool(CardView.SETTING_RATING, true)
+        snap[CardView.SETTING_BATTERY] = Prefs.readBool(CardView.SETTING_BATTERY, true)
+        snap[CardView.SETTING_STREAK] = Prefs.readBool(CardView.SETTING_STREAK, true)
+        snap[CardView.SETTING_READER_TYPE] = Prefs.readBool(CardView.SETTING_READER_TYPE, true)
+        snap[CardView.SETTING_QUOTE] = Prefs.readBool(CardView.SETTING_QUOTE, false)
+        snap[CardView.SETTING_QUOTE_LINES] = CardView.getQuoteMaxLines()
+        snap[CardView.SETTING_QUOTE_STYLE] = Prefs.read(CardView.SETTING_QUOTE_STYLE, "regular")
+        snap[CardView.SETTING_CHAPTER_STYLE] = Prefs.read(CardView.SETTING_CHAPTER_STYLE, "italic")
+        snap["bookcard_rb_spine_style"] = Prefs.read("bookcard_rb_spine_style", "tinted")
+        return snap
+    end
+    local function presetItem(label, vals)
+        return {
+            text = label,
+            keep_menu_open = true,
+            callback = function(touchmenu_instance)
+                applyPresetValues(vals, touchmenu_instance)
+            end,
+        }
+    end
+    local function buildPresetsMenu()
+        local items = {
+            presetItem(_("Full Card (default)"), {
+                [CardView.SETTING_LAYOUT] = "side",
+                [CardView.SETTING_REAL_BOOK] = true,
+                [CardView.SETTING_PROGRESS_STRIP] = true,
+                [CardView.SETTING_RATING] = true,
+                [CardView.SETTING_BATTERY] = true,
+                [CardView.SETTING_STREAK] = true,
+                [CardView.SETTING_READER_TYPE] = true,
+            }),
+            presetItem(_("Minimal Cover + Strip"), {
+                [CardView.SETTING_LAYOUT] = "side",
+                [CardView.SETTING_REAL_BOOK] = true,
+                [CardView.SETTING_PROGRESS_STRIP] = true,
+                [CardView.SETTING_RATING] = false,
+                [CardView.SETTING_QUOTE] = false,
+            }),
+            presetItem(_("Quotes Focus"), {
+                [CardView.SETTING_LAYOUT] = "side",
+                [CardView.SETTING_REAL_BOOK] = true,
+                [CardView.SETTING_PROGRESS_STRIP] = true,
+                [CardView.SETTING_RATING] = true,
+                [CardView.SETTING_QUOTE] = true,
+                [CardView.SETTING_QUOTE_LINES] = 4,
+            }),
+            presetItem(_("Centered Showcase"), {
+                [CardView.SETTING_LAYOUT] = "centered",
+                [CardView.SETTING_REAL_BOOK] = true,
+                [CardView.SETTING_PROGRESS_STRIP] = true,
+                [CardView.SETTING_RATING] = true,
+            }),
+            {
+                text = _("Save current layout\xE2\x80\xA6"),
+                keep_menu_open = true,
+                separator = true,
+                callback = function(touchmenu_instance)
+                    local InputDialog = require("ui/widget/inputdialog")
+                    local dlg
+                    dlg = InputDialog:new{
+                        title = _("Save layout preset"),
+                        input = "",
+                        input_hint = _("My layout"),
+                        buttons = {{
+                            {
+                                text = _("Cancel"),
+                                id = "close",
+                                callback = function() UIManager:close(dlg) end,
+                            },
+                            {
+                                text = _("Save"),
+                                is_enter_default = true,
+                                callback = function()
+                                    local name = (dlg:getInputText() or ""):gsub("^%s+", ""):gsub("%s+$", "")
+                                    if name == "" then return end
+                                    local saved = Prefs.read(CUSTOM_PRESETS_KEY, {})
+                                    if type(saved) ~= "table" then saved = {} end
+                                    saved[name] = snapshotCurrentPreset()
+                                    Prefs.save(CUSTOM_PRESETS_KEY, saved)
+                                    UIManager:close(dlg)
+                                    if touchmenu_instance and touchmenu_instance.updateItems then
+                                        touchmenu_instance:updateItems()
+                                    end
+                                end,
+                            },
+                        }},
+                    }
+                    UIManager:show(dlg)
+                    dlg:onShowKeyboard()
+                end,
+            },
+        }
+        local saved = Prefs.read(CUSTOM_PRESETS_KEY, {})
+        local names = {}
+        if type(saved) == "table" then
+            for name in pairs(saved) do
+                if type(name) == "string" then names[#names + 1] = name end
+            end
+            table.sort(names)
+        end
+        if #names > 0 then
+            local load_items, del_items = {}, {}
+            for _i, name in ipairs(names) do
+                load_items[#load_items + 1] = {
+                    text = name,
+                    keep_menu_open = true,
+                    callback = function(tmi)
+                        local tbl = Prefs.read(CUSTOM_PRESETS_KEY, {})
+                        if type(tbl) == "table" and type(tbl[name]) == "table" then
+                            applyPresetValues(tbl[name], tmi)
+                        end
+                    end,
+                }
+                del_items[#del_items + 1] = {
+                    text = name,
+                    keep_menu_open = true,
+                    callback = function(tmi)
+                        UIManager:show(ConfirmBox:new{
+                            text = string.format(_("Delete saved layout \"%s\"?"), name),
+                            ok_text = _("Delete"),
+                            ok_callback = function()
+                                local tbl = Prefs.read(CUSTOM_PRESETS_KEY, {})
+                                if type(tbl) == "table" then
+                                    tbl[name] = nil
+                                    Prefs.save(CUSTOM_PRESETS_KEY, tbl)
+                                end
+                                if tmi and tmi.updateItems then tmi:updateItems() end
+                            end,
+                        })
+                    end,
+                }
+            end
+            items[#items + 1] = {
+                text = _("Load custom layout"),
+                sub_item_table = load_items,
+            }
+            items[#items + 1] = {
+                text = _("Delete custom layout"),
+                sub_item_table = del_items,
+            }
+        end
+        return items
+    end
 
     -- Statistics-column rows: toggles and their draw order both now live in
     -- CardView (see M.buildStatisticsMenu / M.getStatOrder there), so the
@@ -771,6 +980,11 @@ function BookCard:addToMainMenu(menu_items)
             {
                 text = _("Appearance"),
                 sub_item_table = {
+                    {
+                        text = _("Presets"),
+                        sub_item_table_func = buildPresetsMenu,
+                        separator = true,
+                    },
                     {
                         text = _("Layout"),
                         sub_item_table = {

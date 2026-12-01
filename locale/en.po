@@ -968,3 +968,72 @@ msgstr "Values above the maximum are set to the maximum."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Chapter line"
+
+msgid "Spine style"
+msgstr "Spine style"
+
+msgid "Cover-tinted (default)"
+msgstr "Cover-tinted (default)"
+
+msgid "Classic dark"
+msgstr "Classic dark"
+
+msgid "Banded spine"
+msgstr "Banded spine"
+
+msgid "Italic (default)"
+msgstr "Italic (default)"
+
+msgid "Regular"
+msgstr "Regular"
+
+msgid "Regular (default)"
+msgstr "Regular (default)"
+
+msgid "Italic"
+msgstr "Italic"
+
+msgid "Quote style"
+msgstr "Quote style"
+
+msgid "Chapter line style"
+msgstr "Chapter line style"
+
+msgid "Full Card (default)"
+msgstr "Full Card (default)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Minimal Cover + Strip"
+
+msgid "Quotes Focus"
+msgstr "Quotes Focus"
+
+msgid "Centered Showcase"
+msgstr "Centered Showcase"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Save current layout\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Save layout preset"
+
+msgid "My layout"
+msgstr "My layout"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Delete saved layout \"%s\"?"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Load custom layout"
+msgstr "Load custom layout"
+
+msgid "Delete custom layout"
+msgstr "Delete custom layout"
+
+msgid "Presets"
+msgstr "Presets"

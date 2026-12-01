@@ -969,3 +969,72 @@ msgstr "A maximum feletti értékek a maximumra állnak be."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Fejezetsor"
+
+msgid "Spine style"
+msgstr "Gerinc stílusa"
+
+msgid "Cover-tinted (default)"
+msgstr "Borítóhoz színezett (alapértelmezett)"
+
+msgid "Classic dark"
+msgstr "Klasszikus sötét"
+
+msgid "Banded spine"
+msgstr "Sávos gerinc"
+
+msgid "Italic (default)"
+msgstr "Dőlt (alapértelmezett)"
+
+msgid "Regular"
+msgstr "Normál"
+
+msgid "Regular (default)"
+msgstr "Normál (alapértelmezett)"
+
+msgid "Italic"
+msgstr "Dőlt"
+
+msgid "Quote style"
+msgstr "Idézet stílusa"
+
+msgid "Chapter line style"
+msgstr "Fejezetsor stílusa"
+
+msgid "Full Card (default)"
+msgstr "Teljes kártya (alapértelmezett)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Minimál: borító + sáv"
+
+msgid "Quotes Focus"
+msgstr "Idézetfókusz"
+
+msgid "Centered Showcase"
+msgstr "Középre igazított nézet"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Jelenlegi elrendezés mentése\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Elrendezés mentése"
+
+msgid "My layout"
+msgstr "Saját elrendezés"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Törli a mentett elrendezést: \"%s\"?"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Load custom layout"
+msgstr "Egyéni elrendezés betöltése"
+
+msgid "Delete custom layout"
+msgstr "Egyéni elrendezés törlése"
+
+msgid "Presets"
+msgstr "Előbeállítások"

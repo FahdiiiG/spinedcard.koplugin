@@ -1031,3 +1031,72 @@ msgstr ""
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Рядок розділу"
+
+msgid "Spine style"
+msgstr "Стиль корінця"
+
+msgid "Cover-tinted (default)"
+msgstr "За кольором обкладинки (типово)"
+
+msgid "Classic dark"
+msgstr "Класичний темний"
+
+msgid "Banded spine"
+msgstr "Корінець зі смугами"
+
+msgid "Italic (default)"
+msgstr "Курсив (типово)"
+
+msgid "Regular"
+msgstr "Звичайний"
+
+msgid "Regular (default)"
+msgstr "Звичайний (типово)"
+
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Quote style"
+msgstr "Стиль цитати"
+
+msgid "Chapter line style"
+msgstr "Стиль рядка розділу"
+
+msgid "Full Card (default)"
+msgstr "Повна картка (типово)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Мінімум: обкладинка + смуга"
+
+msgid "Quotes Focus"
+msgstr "Фокус на цитатах"
+
+msgid "Centered Showcase"
+msgstr "Центрований вигляд"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Зберегти поточний макет\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Зберегти макет"
+
+msgid "My layout"
+msgstr "Мій макет"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Видалити збережений макет \"%s\"?"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Load custom layout"
+msgstr "Завантажити власний макет"
+
+msgid "Delete custom layout"
+msgstr "Видалити власний макет"
+
+msgid "Presets"
+msgstr "Пресети"

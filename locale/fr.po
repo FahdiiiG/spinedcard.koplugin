@@ -969,3 +969,72 @@ msgstr "Les valeurs supérieures au maximum sont ramenées au maximum."
 
 msgid "%1 #%2"
 msgstr "%1 #%2"
+
+msgid "Chapter line"
+msgstr "Ligne de chapitre"
+
+msgid "Spine style"
+msgstr "Style du dos"
+
+msgid "Cover-tinted (default)"
+msgstr "Teinté couverture (par défaut)"
+
+msgid "Classic dark"
+msgstr "Sombre classique"
+
+msgid "Banded spine"
+msgstr "Dos à bandes"
+
+msgid "Italic (default)"
+msgstr "Italique (par défaut)"
+
+msgid "Regular"
+msgstr "Normal"
+
+msgid "Regular (default)"
+msgstr "Normal (par défaut)"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Quote style"
+msgstr "Style de citation"
+
+msgid "Chapter line style"
+msgstr "Style de ligne de chapitre"
+
+msgid "Full Card (default)"
+msgstr "Carte complète (par défaut)"
+
+msgid "Minimal Cover + Strip"
+msgstr "Minimal : couverture + barre"
+
+msgid "Quotes Focus"
+msgstr "Focus citations"
+
+msgid "Centered Showcase"
+msgstr "Présentation centrée"
+
+msgid "Save current layout\xE2\x80\xA6"
+msgstr "Enregistrer la disposition\xE2\x80\xA6"
+
+msgid "Save layout preset"
+msgstr "Enregistrer le préréglage"
+
+msgid "My layout"
+msgstr "Ma disposition"
+
+msgid "Delete saved layout \"%s\"?"
+msgstr "Supprimer la disposition \"%s\" ?"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Load custom layout"
+msgstr "Charger une disposition"
+
+msgid "Delete custom layout"
+msgstr "Supprimer une disposition"
+
+msgid "Presets"
+msgstr "Préréglages"
