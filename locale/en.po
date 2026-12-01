@@ -965,3 +965,6 @@ msgstr "Maximum quote lines"
 
 msgid "Values above the maximum are set to the maximum."
 msgstr "Values above the maximum are set to the maximum."
+
+msgid "%1 #%2"
+msgstr "%1 #%2"

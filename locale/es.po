@@ -686,283 +686,286 @@ msgid "When the card is dark, draw the cover frame in near-black instead of whit
 msgstr "Cuando la tarjeta es oscura, dibuja el borde de la portada casi negro en lugar de blanco, para que resulte discreto. Requiere «Borde de la portada»."
 
 msgid "%d lines"
-msgstr ""
+msgstr "%d líneas"
 
 msgid "%d lines up to %%d pages"
-msgstr ""
+msgstr "%d líneas hasta %%d páginas"
 
 msgid "Up to how many pages: %d lines"
-msgstr ""
+msgstr "Hasta cuántas páginas: %d líneas"
 
 msgid "Force aspect ratio"
-msgstr ""
+msgstr "Forzar relación de aspecto"
 
 msgid "Ratio width: %d"
-msgstr ""
+msgstr "Ancho de proporción: %d"
 
 msgid "Ratio width"
-msgstr ""
+msgstr "Ancho de proporción"
 
 msgid "Ratio height: %d"
-msgstr ""
+msgstr "Alto de proporción: %d"
 
 msgid "Ratio height"
-msgstr ""
+msgstr "Alto de proporción"
 
 msgid "Real book cover: on"
-msgstr ""
+msgstr "Portada de libro real: activada"
 
 msgid "Real book cover: off"
-msgstr ""
+msgstr "Portada de libro real: desactivada"
 
 msgid "Real book cover"
-msgstr ""
+msgstr "Portada de libro real"
 
 msgid "Spine"
-msgstr ""
+msgstr "Lomo"
 
 msgid "Spine width: %d%%"
-msgstr ""
+msgstr "Ancho del lomo: %d%%"
 
 msgid "Spine width"
-msgstr ""
+msgstr "Ancho del lomo"
 
 msgid "Spine text"
-msgstr ""
+msgstr "Texto del lomo"
 
 msgid "Author - Title"
-msgstr ""
+msgstr "Autor - Título"
 
 msgid "Title - Author"
-msgstr ""
+msgstr "Título - Autor"
 
 msgid "File name"
-msgstr ""
+msgstr "Nombre de archivo"
 
 msgid "Font face"
-msgstr ""
+msgstr "Tipo de letra"
 
 msgid "Font size: %d"
-msgstr ""
+msgstr "Tamaño de fuente: %d"
 
 msgid "Text lean: %d%%"
-msgstr ""
+msgstr "Inclinación del texto: %d%%"
 
 msgid "Text lean"
-msgstr ""
+msgstr "Inclinación del texto"
 
 msgid "Label opacity: %d%%"
-msgstr ""
+msgstr "Opacidad de etiqueta: %d%%"
 
 msgid "Label opacity"
-msgstr ""
+msgstr "Opacidad de etiqueta"
 
 msgid "Dark card: spine brightness %d%%"
-msgstr ""
+msgstr "Tarjeta oscura: brillo del lomo %d%%"
 
 msgid "Spine brightness on a dark card"
-msgstr ""
+msgstr "Brillo del lomo en tarjeta oscura"
 
 msgid "Dark card: text brightness %d%%"
-msgstr ""
+msgstr "Tarjeta oscura: brillo del texto %d%%"
 
 msgid "Spine text brightness on a dark card"
-msgstr ""
+msgstr "Brillo del texto del lomo en tarjeta oscura"
 
 msgid "Text style: white on black"
-msgstr ""
+msgstr "Estilo de texto: blanco sobre negro"
 
 msgid "Text style: black on white"
-msgstr ""
+msgstr "Estilo de texto: negro sobre blanco"
 
 msgid "Text direction: down"
-msgstr ""
+msgstr "Dirección del texto: abajo"
 
 msgid "Text direction: up"
-msgstr ""
+msgstr "Dirección del texto: arriba"
 
 msgid "Cover shape"
-msgstr ""
+msgstr "Forma de portada"
 
 msgid "Cover size: %d%%"
-msgstr ""
+msgstr "Tamaño de portada: %d%%"
 
 msgid "Cover size"
-msgstr ""
+msgstr "Tamaño de portada"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "Relación de aspecto"
 
 msgid "Cover edge"
-msgstr ""
+msgstr "Borde de portada"
 
 msgid "Off (rounded corners only)"
-msgstr ""
+msgstr "Desactivado (solo esquinas redondeadas)"
 
 msgid "Thin (as thick as a page line)"
-msgstr ""
+msgstr "Fino (como una línea de página)"
 
 msgid "Thick (twice a page line)"
-msgstr ""
+msgstr "Grueso (doble línea de página)"
 
 msgid "Light card: edge brightness %d%%"
-msgstr ""
+msgstr "Tarjeta clara: brillo del borde %d%%"
 
 msgid "Edge brightness on a light card"
-msgstr ""
+msgstr "Brillo del borde en tarjeta clara"
 
 msgid "Dark card: edge brightness %d%%"
-msgstr ""
+msgstr "Tarjeta oscura: brillo del borde %d%%"
 
 msgid "Edge brightness on a dark card"
-msgstr ""
+msgstr "Brillo del borde en tarjeta oscura"
 
 msgid "Page lines"
-msgstr ""
+msgstr "Líneas de página"
 
 msgid "Line thickness: %d px"
-msgstr ""
+msgstr "Grosor de línea: %d px"
 
 msgid "Line thickness"
-msgstr ""
+msgstr "Grosor de línea"
 
 msgid "Line spacing: %d px"
-msgstr ""
+msgstr "Espaciado de línea: %d px"
 
 msgid "Line spacing"
-msgstr ""
+msgstr "Espaciado de línea"
 
 msgid "Line length: %d%% of cover width"
-msgstr ""
+msgstr "Longitud de línea: %d%% del ancho"
 
 msgid "Line length"
-msgstr ""
+msgstr "Longitud de línea"
 
 msgid "Line color"
-msgstr ""
+msgstr "Color de línea"
 
 msgid "Show line tiers"
-msgstr ""
+msgstr "Mostrar niveles de líneas"
 
 msgid "Pages per tier"
-msgstr ""
+msgstr "Páginas por nivel"
 
 msgid "Progress bookmark"
-msgstr ""
+msgstr "Marcador de progreso"
 
 msgid "Show progress bookmark"
-msgstr ""
+msgstr "Mostrar marcador de progreso"
 
 msgid "Tracking"
-msgstr ""
+msgstr "Seguimiento"
 
 msgid "Along the page and up the stack"
-msgstr ""
+msgstr "Por la página y el lomo"
 
 msgid "Along the page only"
-msgstr ""
+msgstr "Solo por la página"
 
 msgid "Up the stack only"
-msgstr ""
+msgstr "Solo por el stapel"
 
 msgid "Thickness"
-msgstr ""
+msgstr "Grosor"
 
 msgid "Thin"
-msgstr ""
+msgstr "Fino"
 
 msgid "Medium"
-msgstr ""
+msgstr "Medio"
 
 msgid "Thick"
-msgstr ""
+msgstr "Grueso"
 
 msgid "Custom"
-msgstr ""
+msgstr "Personalizado"
 
 msgid "Custom width: %d%% of cover"
-msgstr ""
+msgstr "Ancho personalizado: %d%%"
 
 msgid "Custom ribbon width"
-msgstr ""
+msgstr "Ancho de cinta personalizado"
 
 msgid "Length"
-msgstr ""
+msgstr "Longitud"
 
 msgid "Short"
-msgstr ""
+msgstr "Corto"
 
 msgid "Long"
-msgstr ""
+msgstr "Largo"
 
 msgid "Color"
-msgstr ""
+msgstr "Color"
 
 msgid "Lighter"
-msgstr ""
+msgstr "Más claro"
 
 msgid "Darker"
-msgstr ""
+msgstr "Más oscuro"
 
 msgid "Edge highlights"
-msgstr ""
+msgstr "Bordes resaltados"
 
 msgid "Finished books"
-msgstr ""
+msgstr "Libros terminados"
 
 msgid "Half bookmark at the start"
-msgstr ""
+msgstr "Medio marcador al inicio"
 
 msgid "Full bookmark at the start"
-msgstr ""
+msgstr "Marcador completo al inicio"
 
 msgid "Full bookmark at the end"
-msgstr ""
+msgstr "Marcador completo al final"
 
 msgid "Half bookmark at the end"
-msgstr ""
+msgstr "Medio marcador al final"
 
 msgid "No bookmark"
-msgstr ""
+msgstr "Sin marcador"
 
 msgid "Unopened books"
-msgstr ""
+msgstr "Libros sin abrir"
 
 msgid "Half bookmark"
-msgstr ""
+msgstr "Medio marcador"
 
 msgid "Full bookmark"
-msgstr ""
+msgstr "Marcador completo"
 
 msgid "Spined Card"
-msgstr ""
+msgstr "Spined Card"
 
 msgid "Spined Card is up to date."
-msgstr ""
+msgstr "Spined Card está actualizado."
 
 msgid "Spined Card updated to v"
-msgstr ""
+msgstr "Spined Card actualizado a v"
 
 msgid "Spined Card: preview"
-msgstr ""
+msgstr "Spined Card: vista previa"
 
 msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
-msgstr ""
+msgstr "Esto borrará la configuración de la rama de desarrollo, instalará la última versión estable de Spined Card y reiniciará KOReader. ¿Continuar?"
 
 msgid "Spined Card update available: v"
-msgstr ""
+msgstr "Actualización de Spined Card disponible: v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
 msgstr ""
 
 msgid "Show progress under cover"
-msgstr ""
+msgstr "Mostrar progreso bajo la portada"
 
 msgid "Show rating"
-msgstr ""
+msgstr "Mostrar valoración"
 
 msgid "Maximum quote lines"
-msgstr ""
+msgstr "Máximo de líneas de cita"
 
 msgid "Values above the maximum are set to the maximum."
-msgstr ""
+msgstr "Los valores superiores al máximo se ajustan al máximo."
+
+msgid "%1 #%2"
+msgstr "%1 #%2"

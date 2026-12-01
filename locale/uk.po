@@ -742,271 +742,271 @@ msgid "Enter a hex color code (e.g. #1E90FF), the way KOReader expects it. Leave
 msgstr ""
 
 msgid "%d lines"
-msgstr ""
+msgstr "%d рядків"
 
 msgid "%d lines up to %%d pages"
-msgstr ""
+msgstr "%d рядків до %%d сторінок"
 
 msgid "Up to how many pages: %d lines"
-msgstr ""
+msgstr "До скількох сторінок: %d рядків"
 
 msgid "Force aspect ratio"
-msgstr ""
+msgstr "Примусове співвідношення сторін"
 
 msgid "Ratio width: %d"
-msgstr ""
+msgstr "Ширина співвідношення: %d"
 
 msgid "Ratio width"
-msgstr ""
+msgstr "Ширина співвідношення"
 
 msgid "Ratio height: %d"
-msgstr ""
+msgstr "Висота співвідношення: %d"
 
 msgid "Ratio height"
-msgstr ""
+msgstr "Висота співвідношення"
 
 msgid "Real book cover: on"
-msgstr ""
+msgstr "Обкладинка реальної книги: увімк."
 
 msgid "Real book cover: off"
-msgstr ""
+msgstr "Обкладинка реальної книги: вимк."
 
 msgid "Real book cover"
-msgstr ""
+msgstr "Обкладинка реальної книги"
 
 msgid "Spine"
-msgstr ""
+msgstr "Корінець"
 
 msgid "Spine width: %d%%"
-msgstr ""
+msgstr "Ширина корінця: %d%%"
 
 msgid "Spine width"
-msgstr ""
+msgstr "Ширина корінця"
 
 msgid "Spine text"
-msgstr ""
+msgstr "Текст корінця"
 
 msgid "Author - Title"
-msgstr ""
+msgstr "Автор - Назва"
 
 msgid "Title - Author"
-msgstr ""
+msgstr "Назва - Автор"
 
 msgid "File name"
-msgstr ""
+msgstr "Ім'я файлу"
 
 msgid "Font face"
-msgstr ""
+msgstr "Шрифт"
 
 msgid "Font size: %d"
-msgstr ""
+msgstr "Розмір шрифту: %d"
 
 msgid "Text lean: %d%%"
-msgstr ""
+msgstr "Нахил тексту: %d%%"
 
 msgid "Text lean"
-msgstr ""
+msgstr "Нахил тексту"
 
 msgid "Label opacity: %d%%"
-msgstr ""
+msgstr "Непрозорість мітки: %d%%"
 
 msgid "Label opacity"
-msgstr ""
+msgstr "Непрозорість мітки"
 
 msgid "Dark card: spine brightness %d%%"
-msgstr ""
+msgstr "Темна картка: яскравість корінця %d%%"
 
 msgid "Spine brightness on a dark card"
-msgstr ""
+msgstr "Яскравість корінця на темній картці"
 
 msgid "Dark card: text brightness %d%%"
-msgstr ""
+msgstr "Темна картка: яскравість тексту %d%%"
 
 msgid "Spine text brightness on a dark card"
-msgstr ""
+msgstr "Яскравість тексту корінця на темній картці"
 
 msgid "Text style: white on black"
-msgstr ""
+msgstr "Стиль тексту: білий на чорному"
 
 msgid "Text style: black on white"
-msgstr ""
+msgstr "Стиль тексту: чорний на білому"
 
 msgid "Text direction: down"
-msgstr ""
+msgstr "Напрямок тексту: вниз"
 
 msgid "Text direction: up"
-msgstr ""
+msgstr "Напрямок тексту: вгору"
 
 msgid "Cover shape"
-msgstr ""
+msgstr "Форма обкладинки"
 
 msgid "Cover size: %d%%"
-msgstr ""
+msgstr "Розмір обкладинки: %d%%"
 
 msgid "Cover size"
-msgstr ""
+msgstr "Розмір обкладинки"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "Співвідношення сторін"
 
 msgid "Cover edge"
-msgstr ""
+msgstr "Край обкладинки"
 
 msgid "Off (rounded corners only)"
-msgstr ""
+msgstr "Вимк. (лише заокруглені кути)"
 
 msgid "Thin (as thick as a page line)"
-msgstr ""
+msgstr "Тонкий (як лінія сторінки)"
 
 msgid "Thick (twice a page line)"
-msgstr ""
+msgstr "Товстий (подвійна лінія сторінки)"
 
 msgid "Light card: edge brightness %d%%"
-msgstr ""
+msgstr "Світла картка: яскравість краю %d%%"
 
 msgid "Edge brightness on a light card"
-msgstr ""
+msgstr "Яскравість краю на світлій картці"
 
 msgid "Dark card: edge brightness %d%%"
-msgstr ""
+msgstr "Темна картка: яскравість краю %d%%"
 
 msgid "Edge brightness on a dark card"
-msgstr ""
+msgstr "Яскравість краю на темній картці"
 
 msgid "Page lines"
-msgstr ""
+msgstr "Лінії сторінок"
 
 msgid "Line thickness: %d px"
-msgstr ""
+msgstr "Товщина лінії: %d px"
 
 msgid "Line thickness"
-msgstr ""
+msgstr "Товщина лінії"
 
 msgid "Line spacing: %d px"
-msgstr ""
+msgstr "Інтервал ліній: %d px"
 
 msgid "Line spacing"
-msgstr ""
+msgstr "Інтервал ліній"
 
 msgid "Line length: %d%% of cover width"
-msgstr ""
+msgstr "Довжина лінії: %d%% ширини"
 
 msgid "Line length"
-msgstr ""
+msgstr "Довжина лінії"
 
 msgid "Line color"
-msgstr ""
+msgstr "Колір лінії"
 
 msgid "Show line tiers"
-msgstr ""
+msgstr "Показувати рівні ліній"
 
 msgid "Pages per tier"
-msgstr ""
+msgstr "Сторінок на рівень"
 
 msgid "Progress bookmark"
-msgstr ""
+msgstr "Закладка прогресу"
 
 msgid "Show progress bookmark"
-msgstr ""
+msgstr "Показувати закладку прогресу"
 
 msgid "Tracking"
-msgstr ""
+msgstr "Відстеження"
 
 msgid "Along the page and up the stack"
-msgstr ""
+msgstr "Уздовж сторінки та стосу"
 
 msgid "Along the page only"
-msgstr ""
+msgstr "Лише вздовж сторінки"
 
 msgid "Up the stack only"
-msgstr ""
+msgstr "Лише вздовж стосу"
 
 msgid "Thickness"
-msgstr ""
+msgstr "Товщина"
 
 msgid "Thin"
-msgstr ""
+msgstr "Тонкий"
 
 msgid "Medium"
-msgstr ""
+msgstr "Середній"
 
 msgid "Thick"
-msgstr ""
+msgstr "Товстий"
 
 msgid "Custom"
-msgstr ""
+msgstr "Власний"
 
 msgid "Custom width: %d%% of cover"
-msgstr ""
+msgstr "Власна ширина: %d%%"
 
 msgid "Custom ribbon width"
-msgstr ""
+msgstr "Власна ширина стрічки"
 
 msgid "Length"
-msgstr ""
+msgstr "Довжина"
 
 msgid "Short"
-msgstr ""
+msgstr "Короткий"
 
 msgid "Long"
-msgstr ""
+msgstr "Довгий"
 
 msgid "Color"
-msgstr ""
+msgstr "Колір"
 
 msgid "Lighter"
-msgstr ""
+msgstr "Світліший"
 
 msgid "Darker"
-msgstr ""
+msgstr "Темніший"
 
 msgid "Edge highlights"
-msgstr ""
+msgstr "Підсвітка країв"
 
 msgid "Finished books"
-msgstr ""
+msgstr "Завершені книги"
 
 msgid "Half bookmark at the start"
-msgstr ""
+msgstr "Напівзакладка на початку"
 
 msgid "Full bookmark at the start"
-msgstr ""
+msgstr "Повна закладка на початку"
 
 msgid "Full bookmark at the end"
-msgstr ""
+msgstr "Повна закладка в кінці"
 
 msgid "Half bookmark at the end"
-msgstr ""
+msgstr "Напівзакладка в кінці"
 
 msgid "No bookmark"
-msgstr ""
+msgstr "Без закладки"
 
 msgid "Unopened books"
-msgstr ""
+msgstr "Невідкриті книги"
 
 msgid "Half bookmark"
-msgstr ""
+msgstr "Напівзакладка"
 
 msgid "Full bookmark"
-msgstr ""
+msgstr "Повна закладка"
 
 msgid "Spined Card"
-msgstr ""
+msgstr "Spined Card"
 
 msgid "Spined Card is up to date."
-msgstr ""
+msgstr "Spined Card оновлено до останньої версії."
 
 msgid "Spined Card updated to v"
-msgstr ""
+msgstr "Spined Card оновлено до v"
 
 msgid "Spined Card: preview"
-msgstr ""
+msgstr "Spined Card: попередній перегляд"
 
 msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
-msgstr ""
+msgstr "Це очистить налаштування гілки розробки, встановить останню стабільну версію Spined Card і перезапустить KOReader. Продовжити?"
 
 msgid "Spined Card update available: v"
-msgstr ""
+msgstr "Доступне оновлення Spined Card: v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
 msgstr ""
@@ -1015,16 +1015,19 @@ msgid "Image will also be copied to:\n{path}\n\nOn Android, point your system wa
 msgstr ""
 
 msgid "Show progress under cover"
-msgstr ""
+msgstr "Показувати прогрес під обкладинкою"
 
 msgid "Show rating"
-msgstr ""
+msgstr "Показувати рейтинг"
 
 msgid "Maximum quote lines"
-msgstr ""
+msgstr "Максимум рядків цитати"
 
 msgid "Values above the maximum are set to the maximum."
-msgstr ""
+msgstr "Значення понад максимум встановлюються на максимум."
 
 msgid "A sleep screen with a reading summary card: cover, reading time, progress, pace and streak."
 msgstr ""
+
+msgid "%1 #%2"
+msgstr "%1 #%2"

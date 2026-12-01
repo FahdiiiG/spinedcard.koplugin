@@ -843,4 +843,5 @@ function M.buildMenu(ctx)
     }
 end
 
+M._numLines = numLines
 return M

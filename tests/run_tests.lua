@@ -78,5 +78,31 @@ local finished_card = BookData.finalize({
 })
 assert_eq(finished_card.finished, true, "finalize marks status=complete as finished")
 
+-- 3. Test RealBook page-line tier calculation (2..12 lines)
+package.preload["ffi/blitbuffer"] = function() return {} end
+package.preload["ui/font"] = function() return { getFace = function() return {} end } end
+package.preload["ui/geometry"] = function() return { new = function(_, t) return t end } end
+package.preload["ui/widget/textwidget"] = function() return { new = function(_, t) return t end } end
+package.preload["ui/widget/container/centercontainer"] = function() return { new = function(_, t) return t end } end
+
+local StubPrefs = {
+    read = function(_, _k, d) return d end,
+    readBool = function(_, _k, d) return d end,
+    readInt = function(_, _k, d) return d end,
+}
+local RealBook = assert(loadfile("lib/realbook.lua"))({
+    Prefs = StubPrefs,
+    Locale = { _ = function(s) return s end },
+})
+
+assert_eq(RealBook._numLines(nil), 4, "numLines(nil) defaults to 4")
+assert_eq(RealBook._numLines(50), 2, "numLines(50) -> tier 2")
+assert_eq(RealBook._numLines(100), 2, "numLines(100) -> tier 2")
+assert_eq(RealBook._numLines(101), 3, "numLines(101) -> tier 3")
+assert_eq(RealBook._numLines(350), 4, "numLines(350) -> tier 4")
+assert_eq(RealBook._numLines(1000), 7, "numLines(1000) -> tier 7")
+assert_eq(RealBook._numLines(12000), 11, "numLines(12000) -> tier 11")
+assert_eq(RealBook._numLines(12001), 12, "numLines(12001) -> tier 12")
+
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

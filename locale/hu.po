@@ -686,283 +686,286 @@ msgid "When the card is dark, draw the cover frame in near-black instead of whit
 msgstr "Ha a kártya sötét, a borító keretét fehér helyett közel feketére festi, így visszafogott marad. A „Borító kerete” bekapcsolását igényli."
 
 msgid "%d lines"
-msgstr ""
+msgstr "%d sor"
 
 msgid "%d lines up to %%d pages"
-msgstr ""
+msgstr "%d sor %%d oldalig"
 
 msgid "Up to how many pages: %d lines"
-msgstr ""
+msgstr "Legfeljebb hány oldalig: %d sor"
 
 msgid "Force aspect ratio"
-msgstr ""
+msgstr "Képarány kényszerítése"
 
 msgid "Ratio width: %d"
-msgstr ""
+msgstr "Arány szélessége: %d"
 
 msgid "Ratio width"
-msgstr ""
+msgstr "Arány szélessége"
 
 msgid "Ratio height: %d"
-msgstr ""
+msgstr "Arány magassága: %d"
 
 msgid "Ratio height"
-msgstr ""
+msgstr "Arány magassága"
 
 msgid "Real book cover: on"
-msgstr ""
+msgstr "Valódi könyvborító: be"
 
 msgid "Real book cover: off"
-msgstr ""
+msgstr "Valódi könyvborító: ki"
 
 msgid "Real book cover"
-msgstr ""
+msgstr "Valódi könyvborító"
 
 msgid "Spine"
-msgstr ""
+msgstr "Könyvgerinc"
 
 msgid "Spine width: %d%%"
-msgstr ""
+msgstr "Gerinc szélessége: %d%%"
 
 msgid "Spine width"
-msgstr ""
+msgstr "Gerinc szélessége"
 
 msgid "Spine text"
-msgstr ""
+msgstr "Gerinc szövege"
 
 msgid "Author - Title"
-msgstr ""
+msgstr "Szerző - Cím"
 
 msgid "Title - Author"
-msgstr ""
+msgstr "Cím - Szerző"
 
 msgid "File name"
-msgstr ""
+msgstr "Fájlnév"
 
 msgid "Font face"
-msgstr ""
+msgstr "Betűtípus"
 
 msgid "Font size: %d"
-msgstr ""
+msgstr "Betűméret: %d"
 
 msgid "Text lean: %d%%"
-msgstr ""
+msgstr "Szöveg dőlése: %d%%"
 
 msgid "Text lean"
-msgstr ""
+msgstr "Szöveg dőlése"
 
 msgid "Label opacity: %d%%"
-msgstr ""
+msgstr "Címke átlátszatlansága: %d%%"
 
 msgid "Label opacity"
-msgstr ""
+msgstr "Címke átlátszatlansága"
 
 msgid "Dark card: spine brightness %d%%"
-msgstr ""
+msgstr "Sötét kártya: gerinc fényereje %d%%"
 
 msgid "Spine brightness on a dark card"
-msgstr ""
+msgstr "Gerinc fényereje sötét kártyán"
 
 msgid "Dark card: text brightness %d%%"
-msgstr ""
+msgstr "Sötét kártya: szöveg fényereje %d%%"
 
 msgid "Spine text brightness on a dark card"
-msgstr ""
+msgstr "Gerincszöveg fényereje sötét kártyán"
 
 msgid "Text style: white on black"
-msgstr ""
+msgstr "Szövegstílus: fehér feketén"
 
 msgid "Text style: black on white"
-msgstr ""
+msgstr "Szövegstílus: fekete fehéren"
 
 msgid "Text direction: down"
-msgstr ""
+msgstr "Szöveg iránya: lefelé"
 
 msgid "Text direction: up"
-msgstr ""
+msgstr "Szöveg iránya: felfelé"
 
 msgid "Cover shape"
-msgstr ""
+msgstr "Borító alakja"
 
 msgid "Cover size: %d%%"
-msgstr ""
+msgstr "Borító mérete: %d%%"
 
 msgid "Cover size"
-msgstr ""
+msgstr "Borító mérete"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "Képarány"
 
 msgid "Cover edge"
-msgstr ""
+msgstr "Borító széle"
 
 msgid "Off (rounded corners only)"
-msgstr ""
+msgstr "Ki (csak lekerekített sarkok)"
 
 msgid "Thin (as thick as a page line)"
-msgstr ""
+msgstr "Vékony (mint egy oldalvonal)"
 
 msgid "Thick (twice a page line)"
-msgstr ""
+msgstr "Vastag (kétszeres oldalvonal)"
 
 msgid "Light card: edge brightness %d%%"
-msgstr ""
+msgstr "Világos kártya: szél fényereje %d%%"
 
 msgid "Edge brightness on a light card"
-msgstr ""
+msgstr "Szél fényereje világos kártyán"
 
 msgid "Dark card: edge brightness %d%%"
-msgstr ""
+msgstr "Sötét kártya: szél fényereje %d%%"
 
 msgid "Edge brightness on a dark card"
-msgstr ""
+msgstr "Szél fényereje sötét kártyán"
 
 msgid "Page lines"
-msgstr ""
+msgstr "Oldalvonalak"
 
 msgid "Line thickness: %d px"
-msgstr ""
+msgstr "Vonalvastagság: %d px"
 
 msgid "Line thickness"
-msgstr ""
+msgstr "Vonalvastagság"
 
 msgid "Line spacing: %d px"
-msgstr ""
+msgstr "Vonalköz: %d px"
 
 msgid "Line spacing"
-msgstr ""
+msgstr "Vonalköz"
 
 msgid "Line length: %d%% of cover width"
-msgstr ""
+msgstr "Vonalhossz: %d%%"
 
 msgid "Line length"
-msgstr ""
+msgstr "Vonalhossz"
 
 msgid "Line color"
-msgstr ""
+msgstr "Vonalszín"
 
 msgid "Show line tiers"
-msgstr ""
+msgstr "Vonalszintek megjelenítése"
 
 msgid "Pages per tier"
-msgstr ""
+msgstr "Oldalak szintenként"
 
 msgid "Progress bookmark"
-msgstr ""
+msgstr "Olvasási könyvjelző"
 
 msgid "Show progress bookmark"
-msgstr ""
+msgstr "Olvasási könyvjelző megjelenítése"
 
 msgid "Tracking"
-msgstr ""
+msgstr "Követés"
 
 msgid "Along the page and up the stack"
-msgstr ""
+msgstr "Az oldal és a lapok mentén"
 
 msgid "Along the page only"
-msgstr ""
+msgstr "Csak az oldal mentén"
 
 msgid "Up the stack only"
-msgstr ""
+msgstr "Csak a lapok mentén"
 
 msgid "Thickness"
-msgstr ""
+msgstr "Vastagság"
 
 msgid "Thin"
-msgstr ""
+msgstr "Vékony"
 
 msgid "Medium"
-msgstr ""
+msgstr "Közepes"
 
 msgid "Thick"
-msgstr ""
+msgstr "Vastag"
 
 msgid "Custom"
-msgstr ""
+msgstr "Egyéni"
 
 msgid "Custom width: %d%% of cover"
-msgstr ""
+msgstr "Egyéni szélesség: %d%%"
 
 msgid "Custom ribbon width"
-msgstr ""
+msgstr "Egyéni szalagszélesség"
 
 msgid "Length"
-msgstr ""
+msgstr "Hossz"
 
 msgid "Short"
-msgstr ""
+msgstr "Rövid"
 
 msgid "Long"
-msgstr ""
+msgstr "Hosszú"
 
 msgid "Color"
-msgstr ""
+msgstr "Szín"
 
 msgid "Lighter"
-msgstr ""
+msgstr "Világosabb"
 
 msgid "Darker"
-msgstr ""
+msgstr "Sötétebb"
 
 msgid "Edge highlights"
-msgstr ""
+msgstr "Élkiemelések"
 
 msgid "Finished books"
-msgstr ""
+msgstr "Befejezett könyvek"
 
 msgid "Half bookmark at the start"
-msgstr ""
+msgstr "Fél könyvjelző az elején"
 
 msgid "Full bookmark at the start"
-msgstr ""
+msgstr "Teljes könyvjelző az elején"
 
 msgid "Full bookmark at the end"
-msgstr ""
+msgstr "Teljes könyvjelző a végén"
 
 msgid "Half bookmark at the end"
-msgstr ""
+msgstr "Fél könyvjelző a végén"
 
 msgid "No bookmark"
-msgstr ""
+msgstr "Nincs könyvjelző"
 
 msgid "Unopened books"
-msgstr ""
+msgstr "Meg nem nyitott könyvek"
 
 msgid "Half bookmark"
-msgstr ""
+msgstr "Fél könyvjelző"
 
 msgid "Full bookmark"
-msgstr ""
+msgstr "Teljes könyvjelző"
 
 msgid "Spined Card"
-msgstr ""
+msgstr "Spined Card"
 
 msgid "Spined Card is up to date."
-msgstr ""
+msgstr "A Spined Card naprakész."
 
 msgid "Spined Card updated to v"
-msgstr ""
+msgstr "Spined Card frissítve erre: v"
 
 msgid "Spined Card: preview"
-msgstr ""
+msgstr "Spined Card: előnézet"
 
 msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
-msgstr ""
+msgstr "Ez törli a fejlesztői ág beállítását, telepíti a Spined Card legújabb stabil kiadását, majd újraindítja a KOReadert. Folytatja?"
 
 msgid "Spined Card update available: v"
-msgstr ""
+msgstr "Spined Card-frissítés érhető el: v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
 msgstr ""
 
 msgid "Show progress under cover"
-msgstr ""
+msgstr "Haladás megjelenítése a borító alatt"
 
 msgid "Show rating"
-msgstr ""
+msgstr "Értékelés megjelenítése"
 
 msgid "Maximum quote lines"
-msgstr ""
+msgstr "Idézetsorok maximuma"
 
 msgid "Values above the maximum are set to the maximum."
-msgstr ""
+msgstr "A maximum feletti értékek a maximumra állnak be."
+
+msgid "%1 #%2"
+msgstr "%1 #%2"

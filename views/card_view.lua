@@ -61,6 +61,7 @@ local Size = require("ui/size")
 local SpinWidget = require("ui/widget/spinwidget")
 local TextBoxWidget = require("ui/widget/textboxwidget")
 local TextWidget = require("ui/widget/textwidget")
+local Tmpl = require("ffi/util").template
 local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
@@ -1132,7 +1133,7 @@ function M.build(card, opts)
                 else
                     idx_txt = string.format("%05.2f", idx_num)    -- 0.7  -> 00.70
                 end
-                line = card.series .. " #" .. idx_txt
+                line = Tmpl(_("%1 #%2"), card.series, idx_txt)
             end
             -- Forced onto ONE line: the font shrinks until it fits.
             blocks[#blocks + 1] = fitIconLine("series", Fonts.getUnitSize("series"), "series", line, max_w, series_color)

@@ -686,283 +686,286 @@ msgid "When the card is dark, draw the cover frame in near-black instead of whit
 msgstr "卡片为深色时，封面边框使用接近黑色而非白色，更为低调。需要开启“封面边框”。"
 
 msgid "%d lines"
-msgstr ""
+msgstr "%d 行"
 
 msgid "%d lines up to %%d pages"
-msgstr ""
+msgstr "%d 行（最多 %%d 页）"
 
 msgid "Up to how many pages: %d lines"
-msgstr ""
+msgstr "最多页数：%d 行"
 
 msgid "Force aspect ratio"
-msgstr ""
+msgstr "强制宽高比"
 
 msgid "Ratio width: %d"
-msgstr ""
+msgstr "比例宽度：%d"
 
 msgid "Ratio width"
-msgstr ""
+msgstr "比例宽度"
 
 msgid "Ratio height: %d"
-msgstr ""
+msgstr "比例高度：%d"
 
 msgid "Ratio height"
-msgstr ""
+msgstr "比例高度"
 
 msgid "Real book cover: on"
-msgstr ""
+msgstr "实体书封面：开"
 
 msgid "Real book cover: off"
-msgstr ""
+msgstr "实体书封面：关"
 
 msgid "Real book cover"
-msgstr ""
+msgstr "实体书封面"
 
 msgid "Spine"
-msgstr ""
+msgstr "书脊"
 
 msgid "Spine width: %d%%"
-msgstr ""
+msgstr "书脊宽度：%d%%"
 
 msgid "Spine width"
-msgstr ""
+msgstr "书脊宽度"
 
 msgid "Spine text"
-msgstr ""
+msgstr "书脊文字"
 
 msgid "Author - Title"
-msgstr ""
+msgstr "作者 - 书名"
 
 msgid "Title - Author"
-msgstr ""
+msgstr "书名 - 作者"
 
 msgid "File name"
-msgstr ""
+msgstr "文件名"
 
 msgid "Font face"
-msgstr ""
+msgstr "字体"
 
 msgid "Font size: %d"
-msgstr ""
+msgstr "字体大小：%d"
 
 msgid "Text lean: %d%%"
-msgstr ""
+msgstr "文字倾斜：%d%%"
 
 msgid "Text lean"
-msgstr ""
+msgstr "文字倾斜"
 
 msgid "Label opacity: %d%%"
-msgstr ""
+msgstr "标签不透明度：%d%%"
 
 msgid "Label opacity"
-msgstr ""
+msgstr "标签不透明度"
 
 msgid "Dark card: spine brightness %d%%"
-msgstr ""
+msgstr "深色卡片：书脊亮度 %d%%"
 
 msgid "Spine brightness on a dark card"
-msgstr ""
+msgstr "深色卡片上的书脊亮度"
 
 msgid "Dark card: text brightness %d%%"
-msgstr ""
+msgstr "深色卡片：文字亮度 %d%%"
 
 msgid "Spine text brightness on a dark card"
-msgstr ""
+msgstr "深色卡片上的书脊文字亮度"
 
 msgid "Text style: white on black"
-msgstr ""
+msgstr "文字样式：黑底白字"
 
 msgid "Text style: black on white"
-msgstr ""
+msgstr "文字样式：白底黑字"
 
 msgid "Text direction: down"
-msgstr ""
+msgstr "文字方向：向下"
 
 msgid "Text direction: up"
-msgstr ""
+msgstr "文字方向：向上"
 
 msgid "Cover shape"
-msgstr ""
+msgstr "封面形状"
 
 msgid "Cover size: %d%%"
-msgstr ""
+msgstr "封面大小：%d%%"
 
 msgid "Cover size"
-msgstr ""
+msgstr "封面大小"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "宽高比"
 
 msgid "Cover edge"
-msgstr ""
+msgstr "封面边缘"
 
 msgid "Off (rounded corners only)"
-msgstr ""
+msgstr "关（仅圆角）"
 
 msgid "Thin (as thick as a page line)"
-msgstr ""
+msgstr "细（与书页线同宽）"
 
 msgid "Thick (twice a page line)"
-msgstr ""
+msgstr "粗（书页线的两倍）"
 
 msgid "Light card: edge brightness %d%%"
-msgstr ""
+msgstr "浅色卡片：边缘亮度 %d%%"
 
 msgid "Edge brightness on a light card"
-msgstr ""
+msgstr "浅色卡片上的边缘亮度"
 
 msgid "Dark card: edge brightness %d%%"
-msgstr ""
+msgstr "深色卡片：边缘亮度 %d%%"
 
 msgid "Edge brightness on a dark card"
-msgstr ""
+msgstr "深色卡片上的边缘亮度"
 
 msgid "Page lines"
-msgstr ""
+msgstr "书页线"
 
 msgid "Line thickness: %d px"
-msgstr ""
+msgstr "线条粗细：%d px"
 
 msgid "Line thickness"
-msgstr ""
+msgstr "线条粗细"
 
 msgid "Line spacing: %d px"
-msgstr ""
+msgstr "线条间距：%d px"
 
 msgid "Line spacing"
-msgstr ""
+msgstr "线条间距"
 
 msgid "Line length: %d%% of cover width"
-msgstr ""
+msgstr "线条长度：封面的 %d%%"
 
 msgid "Line length"
-msgstr ""
+msgstr "线条长度"
 
 msgid "Line color"
-msgstr ""
+msgstr "线条颜色"
 
 msgid "Show line tiers"
-msgstr ""
+msgstr "显示书页线层级"
 
 msgid "Pages per tier"
-msgstr ""
+msgstr "每级页数"
 
 msgid "Progress bookmark"
-msgstr ""
+msgstr "进度书签"
 
 msgid "Show progress bookmark"
-msgstr ""
+msgstr "显示进度书签"
 
 msgid "Tracking"
-msgstr ""
+msgstr "跟踪方式"
 
 msgid "Along the page and up the stack"
-msgstr ""
+msgstr "沿页面与书页堆移动"
 
 msgid "Along the page only"
-msgstr ""
+msgstr "仅沿页面移动"
 
 msgid "Up the stack only"
-msgstr ""
+msgstr "仅沿书页堆移动"
 
 msgid "Thickness"
-msgstr ""
+msgstr "粗细"
 
 msgid "Thin"
-msgstr ""
+msgstr "细"
 
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 msgid "Thick"
-msgstr ""
+msgstr "粗"
 
 msgid "Custom"
-msgstr ""
+msgstr "自定义"
 
 msgid "Custom width: %d%% of cover"
-msgstr ""
+msgstr "自定义宽度：%d%%"
 
 msgid "Custom ribbon width"
-msgstr ""
+msgstr "自定义书签宽度"
 
 msgid "Length"
-msgstr ""
+msgstr "长度"
 
 msgid "Short"
-msgstr ""
+msgstr "短"
 
 msgid "Long"
-msgstr ""
+msgstr "长"
 
 msgid "Color"
-msgstr ""
+msgstr "颜色"
 
 msgid "Lighter"
-msgstr ""
+msgstr "更浅"
 
 msgid "Darker"
-msgstr ""
+msgstr "更深"
 
 msgid "Edge highlights"
-msgstr ""
+msgstr "边缘高光"
 
 msgid "Finished books"
-msgstr ""
+msgstr "已读完的书"
 
 msgid "Half bookmark at the start"
-msgstr ""
+msgstr "开头半书签"
 
 msgid "Full bookmark at the start"
-msgstr ""
+msgstr "开头全书签"
 
 msgid "Full bookmark at the end"
-msgstr ""
+msgstr "末尾全书签"
 
 msgid "Half bookmark at the end"
-msgstr ""
+msgstr "末尾半书签"
 
 msgid "No bookmark"
-msgstr ""
+msgstr "无书签"
 
 msgid "Unopened books"
-msgstr ""
+msgstr "未打开的书"
 
 msgid "Half bookmark"
-msgstr ""
+msgstr "半书签"
 
 msgid "Full bookmark"
-msgstr ""
+msgstr "全书签"
 
 msgid "Spined Card"
-msgstr ""
+msgstr "Spined Card"
 
 msgid "Spined Card is up to date."
-msgstr ""
+msgstr "Spined Card 已是最新版本。"
 
 msgid "Spined Card updated to v"
-msgstr ""
+msgstr "Spined Card 已更新至 v"
 
 msgid "Spined Card: preview"
-msgstr ""
+msgstr "Spined Card：预览"
 
 msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
-msgstr ""
+msgstr "这将清除开发分支设置，安装最新的 Spined Card 稳定版并重启 KOReader。是否继续？"
 
 msgid "Spined Card update available: v"
-msgstr ""
+msgstr "有可用的 Spined Card 更新：v"
 
 msgid "Also copy to a shared folder\xE2\x80\xA6"
 msgstr ""
 
 msgid "Show progress under cover"
-msgstr ""
+msgstr "在封面下方显示进度"
 
 msgid "Show rating"
-msgstr ""
+msgstr "显示评分"
 
 msgid "Maximum quote lines"
-msgstr ""
+msgstr "最大引文行数"
 
 msgid "Values above the maximum are set to the maximum."
-msgstr ""
+msgstr "超过最大值的值将被设为最大值。"
+
+msgid "%1 #%2"
+msgstr "%1 #%2"
