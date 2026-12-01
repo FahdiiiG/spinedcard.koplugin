@@ -1,1 +1,4 @@
 docs/ export-ignore
+*.lua text eol=lf
+*.md text eol=lf
+*.po text eol=lf

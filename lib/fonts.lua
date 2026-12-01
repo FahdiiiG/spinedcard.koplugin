@@ -45,9 +45,7 @@ local Font            = require("ui/font")
 local FrameContainer  = require("ui/widget/container/framecontainer")
 local Geom            = require("ui/geometry")
 local HorizontalSpan  = require("ui/widget/horizontalspan")
-local InfoMessage     = require("ui/widget/infomessage")
 local InputContainer  = require("ui/widget/container/inputcontainer")
-local InputDialog     = require("ui/widget/inputdialog")
 local LeftContainer   = require("ui/widget/container/leftcontainer")
 local Screen          = require("device").screen
 local Size            = require("ui/size")
@@ -358,10 +356,6 @@ end
 -- row selects that font and closes the list. A thin subclass of KOReader's
 -- own SortWidget (title bar, page navigation footer, close button) with
 -- reordering switched off and our own row widget.
---
--- The free-text InputDialog (showNameInputDialog below) is kept as a
--- separate "Custom" entry for names this scan can't find (e.g. unusual
--- install locations, or a KOReader font alias like "tfont"/"cfont").
 
 -- Size the font names are drawn at: KOReader's own list-item size
 -- ("smallinfofont"), i.e. the same size the plain font list used before.
@@ -559,55 +553,6 @@ function labelFor(key)
     return labels[key] or key
 end
 
-local function showNameInputDialog(key, touchmenu_instance, on_change)
-    local dialog
-    dialog = InputDialog:new{
-        title = labelFor(key) .. ": " .. _("Font name"),
-        input = M.getName(key) or M.getDefaultName(key),
-        input_hint = "NotoSans-Regular.ttf",
-        description = _("Enter a bundled font file name (e.g. NotoSans-Bold.ttf) or a KOReader font alias (e.g. tfont, cfont). If it can't be found, this role falls back to its default font."),
-        buttons = {
-            {
-                {
-                    text = _("Cancel"),
-                    id   = "close",
-                    callback = function()
-                        UIManager:close(dialog)
-                    end,
-                },
-                {
-                    text = _("Default"),
-                    callback = function()
-                        saveSetting(SETTINGS_NAME_PREFIX .. key, nil)
-                        M._invalidate(key)
-                        UIManager:close(dialog)
-                        if touchmenu_instance then touchmenu_instance:updateItems() end
-                        if on_change then on_change() end
-                    end,
-                },
-                {
-                    text = _("Save"),
-                    is_enter_default = true,
-                    callback = function()
-                        local text = dialog:getInputText()
-                        if M.setName(key, text) then
-                            UIManager:close(dialog)
-                            if touchmenu_instance then touchmenu_instance:updateItems() end
-                            if on_change then on_change() end
-                        else
-                            UIManager:show(InfoMessage:new{
-                                text = _("Please enter a non-empty font name."),
-                            })
-                        end
-                    end,
-                },
-            },
-        },
-    }
-    UIManager:show(dialog)
-    dialog:onShowKeyboard()
-end
-
 local function showSizeSpinner(key, touchmenu_instance, on_change)
     local default_size = DEFAULT_SIZE[key] or SPINNER_START_SIZE[key] or 14
     UIManager:show(SpinWidget:new{
@@ -643,13 +588,6 @@ local function roleSubItemTable(key, on_change)
             keep_menu_open = true,
             callback = function(touchmenu_instance)
                 showFontPickerMenu(key, touchmenu_instance, on_change)
-            end,
-        },
-        {
-            text = _("Custom font name (type manually)"),
-            keep_menu_open = true,
-            callback = function(touchmenu_instance)
-                showNameInputDialog(key, touchmenu_instance, on_change)
             end,
         },
         {

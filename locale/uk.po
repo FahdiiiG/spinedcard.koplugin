@@ -737,3 +737,294 @@ msgstr "Темна рамка в нічному режимі"
 
 msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on."
 msgstr "Коли картка темна, малює рамку обкладинки майже чорною замість білої, щоб вона була непомітною. Потрібна увімкнена «Рамка обкладинки»."
+
+msgid "Enter a hex color code (e.g. #1E90FF), the way KOReader expects it. Leave empty to follow the card's usual background/theme color."
+msgstr ""
+
+msgid "%d lines"
+msgstr ""
+
+msgid "%d lines up to %%d pages"
+msgstr ""
+
+msgid "Up to how many pages: %d lines"
+msgstr ""
+
+msgid "Force aspect ratio"
+msgstr ""
+
+msgid "Ratio width: %d"
+msgstr ""
+
+msgid "Ratio width"
+msgstr ""
+
+msgid "Ratio height: %d"
+msgstr ""
+
+msgid "Ratio height"
+msgstr ""
+
+msgid "Real book cover: on"
+msgstr ""
+
+msgid "Real book cover: off"
+msgstr ""
+
+msgid "Real book cover"
+msgstr ""
+
+msgid "Spine"
+msgstr ""
+
+msgid "Spine width: %d%%"
+msgstr ""
+
+msgid "Spine width"
+msgstr ""
+
+msgid "Spine text"
+msgstr ""
+
+msgid "Author - Title"
+msgstr ""
+
+msgid "Title - Author"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "Font face"
+msgstr ""
+
+msgid "Font size: %d"
+msgstr ""
+
+msgid "Text lean: %d%%"
+msgstr ""
+
+msgid "Text lean"
+msgstr ""
+
+msgid "Label opacity: %d%%"
+msgstr ""
+
+msgid "Label opacity"
+msgstr ""
+
+msgid "Dark card: spine brightness %d%%"
+msgstr ""
+
+msgid "Spine brightness on a dark card"
+msgstr ""
+
+msgid "Dark card: text brightness %d%%"
+msgstr ""
+
+msgid "Spine text brightness on a dark card"
+msgstr ""
+
+msgid "Text style: white on black"
+msgstr ""
+
+msgid "Text style: black on white"
+msgstr ""
+
+msgid "Text direction: down"
+msgstr ""
+
+msgid "Text direction: up"
+msgstr ""
+
+msgid "Cover shape"
+msgstr ""
+
+msgid "Cover size: %d%%"
+msgstr ""
+
+msgid "Cover size"
+msgstr ""
+
+msgid "Aspect ratio"
+msgstr ""
+
+msgid "Cover edge"
+msgstr ""
+
+msgid "Off (rounded corners only)"
+msgstr ""
+
+msgid "Thin (as thick as a page line)"
+msgstr ""
+
+msgid "Thick (twice a page line)"
+msgstr ""
+
+msgid "Light card: edge brightness %d%%"
+msgstr ""
+
+msgid "Edge brightness on a light card"
+msgstr ""
+
+msgid "Dark card: edge brightness %d%%"
+msgstr ""
+
+msgid "Edge brightness on a dark card"
+msgstr ""
+
+msgid "Page lines"
+msgstr ""
+
+msgid "Line thickness: %d px"
+msgstr ""
+
+msgid "Line thickness"
+msgstr ""
+
+msgid "Line spacing: %d px"
+msgstr ""
+
+msgid "Line spacing"
+msgstr ""
+
+msgid "Line length: %d%% of cover width"
+msgstr ""
+
+msgid "Line length"
+msgstr ""
+
+msgid "Line color"
+msgstr ""
+
+msgid "Show line tiers"
+msgstr ""
+
+msgid "Pages per tier"
+msgstr ""
+
+msgid "Progress bookmark"
+msgstr ""
+
+msgid "Show progress bookmark"
+msgstr ""
+
+msgid "Tracking"
+msgstr ""
+
+msgid "Along the page and up the stack"
+msgstr ""
+
+msgid "Along the page only"
+msgstr ""
+
+msgid "Up the stack only"
+msgstr ""
+
+msgid "Thickness"
+msgstr ""
+
+msgid "Thin"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Thick"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Custom width: %d%% of cover"
+msgstr ""
+
+msgid "Custom ribbon width"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Long"
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Lighter"
+msgstr ""
+
+msgid "Darker"
+msgstr ""
+
+msgid "Edge highlights"
+msgstr ""
+
+msgid "Finished books"
+msgstr ""
+
+msgid "Half bookmark at the start"
+msgstr ""
+
+msgid "Full bookmark at the start"
+msgstr ""
+
+msgid "Full bookmark at the end"
+msgstr ""
+
+msgid "Half bookmark at the end"
+msgstr ""
+
+msgid "No bookmark"
+msgstr ""
+
+msgid "Unopened books"
+msgstr ""
+
+msgid "Half bookmark"
+msgstr ""
+
+msgid "Full bookmark"
+msgstr ""
+
+msgid "Spined Card"
+msgstr ""
+
+msgid "Spined Card is up to date."
+msgstr ""
+
+msgid "Spined Card updated to v"
+msgstr ""
+
+msgid "Spined Card: preview"
+msgstr ""
+
+msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
+msgstr ""
+
+msgid "Spined Card update available: v"
+msgstr ""
+
+msgid "Also copy to a shared folder\xE2\x80\xA6"
+msgstr ""
+
+msgid "Image will also be copied to:\n{path}\n\nOn Android, point your system wallpaper picker (or a wallpaper-changer app) at this folder."
+msgstr ""
+
+msgid "Show progress under cover"
+msgstr ""
+
+msgid "Show rating"
+msgstr ""
+
+msgid "Maximum quote lines"
+msgstr ""
+
+msgid "Values above the maximum are set to the maximum."
+msgstr ""
+
+msgid "A sleep screen with a reading summary card: cover, reading time, progress, pace and streak."
+msgstr ""

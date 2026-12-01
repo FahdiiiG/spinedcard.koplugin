@@ -933,7 +933,6 @@ function M.build(card, opts)
     -- Independent of the right-hand Progress / Pages stats - those stay in the
     -- column as they are. Turn the strip off under Card elements.
     local strip_on = Prefs.readBool(M.SETTING_PROGRESS_STRIP, true)
-        and Prefs.read(M.SETTING_LAYOUT, "side") ~= "centered"
     -- Two-line strip: line 1 = pages read/total (left) for chapter | book,
     -- line 2 = progress bars. Chapter figures fall back to the book's when
     -- there is no chapter TOC data (or no live document).
@@ -1319,6 +1318,66 @@ function M.build(card, opts)
     -- own, centered, with title/author/series/quote directly below it and
     -- the statistics spread beneath that in a 2-column grid instead - see
     -- M.SETTING_LAYOUT ("Appearance" > "Layout").
+    local function buildProgressStrip(strip_w)
+        if not strip_ch_txt then return nil end
+        local sep_w = S(20)
+        local half_w = math.floor((strip_w - sep_w) / 2)
+        if half_w < S(20) then return nil end
+        local face, size = strip_face, strip_size
+        while size > 4 do
+            local wc = TextWidget:new{ text = strip_ch_txt, face = face }:getSize().w
+            local wb = TextWidget:new{ text = strip_bk_txt, face = face }:getSize().w
+            if math.max(wc, wb) <= half_w then break end
+            size = size - 1
+            face = Fonts.getFaceAt("stat_value", size)
+        end
+        local line_h = math.max(TextWidget:new{ text = "Ag", face = face }:getSize().h, strip_bar_h)
+        local trim = math.floor(line_h * 0.2)
+        local function half(widget, h)
+            return LeftContainer:new{ dimen = Geom:new{ w = half_w, h = h or line_h }, widget }
+        end
+        local function sep(h)
+            return CenterContainer:new{
+                dimen = Geom:new{ w = sep_w, h = h or line_h },
+                text("|", face, stat_value_color),
+            }
+        end
+        local function barCell(pct, label)
+            local g = HorizontalGroup:new{ align = "center" }
+            local lw = label and text(label, face, stat_value_color) or nil
+            local gap = lw and S(8) or 0
+            table.insert(g, StatCell.Bar:new{
+                width = math.max(S(20), half_w - (lw and lw:getSize().w or 0) - gap),
+                height = strip_bar_h, percent = pct, color = stat_value_color,
+            })
+            if lw then
+                table.insert(g, HorizontalSpan:new{ width = gap })
+                table.insert(g, lw)
+            end
+            return g
+        end
+        local line1 = HorizontalGroup:new{ align = "center",
+            half(text(strip_ch_txt, face, stat_value_color), line_h - trim), sep(line_h - trim),
+            half(text(strip_bk_txt, face, stat_value_color), line_h - trim) }
+        local line2 = HorizontalGroup:new{ align = "center",
+            half(barCell(strip_ch_pct, tostring(strip_ch_pct) .. "%")), sep(),
+            half(barCell(strip_bk_pct, tostring(strip_bk_pct) .. "%")) }
+        return VerticalGroup:new{ align = "left", line1, VerticalSpan:new{ width = strip_line_gap }, line2 }
+    end
+
+    local function buildRatingStars(star_size)
+        local stars = HorizontalGroup:new{ align = "center" }
+        local r = math.max(0, math.min(5, math.floor((tonumber(card.rating) or 0) + 0.5)))
+        for i = 1, 5 do
+            local st = icon(i <= r and "star" or "star_outline", star_size, pal)
+            if st then
+                table.insert(stars, st)
+                if i < 5 then table.insert(stars, HorizontalSpan:new{ width = math.floor(star_size * 0.1) }) end
+            end
+        end
+        return stars
+    end
+
     local layout_centered = Prefs.read(M.SETTING_LAYOUT, "side") == "centered"
 
     if layout_centered then
@@ -1380,31 +1439,22 @@ function M.build(card, opts)
         -- philosophy as the side layout's cover_max_h above.
         local show_cover_shadow_c = Prefs.readBool(M.SETTING_COVER_SHADOW, true)
         local shadow_off_c = show_cover_shadow_c and S(4) or 0
-        local cover_max_h_c = math.max(S(120), available_h - text_h_c - grid_h - gap1 - gap2 - shadow_off_c)
+        local rating_on_c = Prefs.readBool(M.SETTING_RATING, true)
+        local strip_reserve_c = strip_h > 0 and (strip_h + S(4)) or 0
+        local rating_star_c = S(16)
+        local rating_reserve_c = rating_on_c and (rating_star_c + S(4)) or 0
+        local cover_max_h_c = math.max(S(120), available_h - text_h_c - grid_h - gap1 - gap2 - shadow_off_c
+                                                 - strip_reserve_c - rating_reserve_c)
         local cover_restore_c = wallpaper_bg and Wallpaper.restore or nil
         local cover_c, cover_w_c, cover_h_c = buildCover(
             card, available_w - shadow_off_c, cover_max_h_c, pal, shadow_off_c, cover_restore_c)
 
-        -- Rebuild the text stack (and, further down, the grid) to the
-        -- cover's own real on-screen width - its drop shadow included, when
-        -- shown - so everything shares the same left/right edges and the
-        -- whole assembly reads as one centered block, even when the cover
-        -- itself ends up narrower than the full available width.
         local reach_w = cover_w_c + (show_cover_shadow_c and shadow_off_c or 0)
         local text_max_w_c = reach_w - (backdrop_active and 2 * TEXT_BACKDROP_PAD_H or 0)
         text_blocks_c, quote_index_c = buildTextBlocks(text_max_w_c, true)
 
         local cover_left_c = pad_x + math.floor((available_w - reach_w) / 2)
         local cover_top_c = stats_top
-        -- The text (and stat cells) sit inset from the cover's edge by
-        -- TEXT_BACKDROP_PAD_H - the same gap the side layout leaves between
-        -- the text and its panel's edge - while the panel itself lands
-        -- exactly on the cover's own edge, with no extra padding added on
-        -- top of that. So it's the content that shifts inward here, not
-        -- the panel that shifts outward (contrast the side layout below,
-        -- where cover_left is pulled outward instead; there the panel
-        -- already wraps the unmoved text with this same padding, so
-        -- shifting the cover out is what lines the two up).
         local text_inset_c = backdrop_active and TEXT_BACKDROP_PAD_H or 0
         local text_left_c = cover_left_c + text_inset_c
 
@@ -1420,7 +1470,23 @@ function M.build(card, opts)
         end
         place(cover_c, cover_left_c, cover_top_c)
 
-        local y = cover_top_c + cover_h_c + (show_cover_shadow_c and shadow_off_c or 0) + gap1
+        local y = cover_top_c + cover_h_c + (show_cover_shadow_c and shadow_off_c or 0)
+        if strip_h > 0 then
+            local strip_c = buildProgressStrip(cover_w_c - 2 * text_inset_c)
+            if strip_c then
+                y = y + S(4)
+                place(strip_c, cover_left_c + text_inset_c, y)
+                y = y + strip_c:getSize().h
+            end
+        end
+        if rating_on_c then
+            local star_sz_c = math.max(8, math.min(rating_star_c, math.floor(cover_w_c / 5.5)))
+            local rating_c = buildRatingStars(star_sz_c)
+            y = y + S(4)
+            place(rating_c, cover_left_c + math.floor((reach_w - rating_c:getSize().w) / 2), y)
+            y = y + rating_c:getSize().h
+        end
+        y = y + gap1
         -- Backdrop panels in this layout always span the cover's own width
         -- (cover_left_c .. cover_left_c + reach_w), never just however wide
         -- the text/cells happen to be. flushGroup adds TEXT_BACKDROP_PAD_H
@@ -1632,51 +1698,7 @@ function M.build(card, opts)
     local strip
     if strip_h > 0 then
         local inset = backdrop_active and TEXT_BACKDROP_PAD_H or 0
-        local strip_w = cover_w - 2 * inset            -- as wide as the cover
-        local sep_w = S(20)
-        local half_w = math.floor((strip_w - sep_w) / 2)
-        -- Shrink the font until both page-count texts fit their half.
-        local face, size = strip_face, strip_size
-        while size > 4 do
-            local wc = TextWidget:new{ text = strip_ch_txt, face = face }:getSize().w
-            local wb = TextWidget:new{ text = strip_bk_txt, face = face }:getSize().w
-            if math.max(wc, wb) <= half_w then break end
-            size = size - 1
-            face = Fonts.getFaceAt("stat_value", size)
-        end
-        local line_h = math.max(TextWidget:new{ text = "Ag", face = face }:getSize().h, strip_bar_h)
-        -- Line 1 gets a shorter box than its text so the two lines sit close.
-        local trim = math.floor(line_h * 0.2)
-        local function half(widget, h)
-            return LeftContainer:new{ dimen = Geom:new{ w = half_w, h = h or line_h }, widget }
-        end
-        local function sep(h)
-            return CenterContainer:new{
-                dimen = Geom:new{ w = sep_w, h = h or line_h },
-                text("|", face, stat_value_color),
-            }
-        end
-        local function barCell(pct, label)
-            local g = HorizontalGroup:new{ align = "center" }
-            local lw = label and text(label, face, stat_value_color) or nil
-            local gap = lw and S(8) or 0
-            table.insert(g, StatCell.Bar:new{
-                width = math.max(S(20), half_w - (lw and lw:getSize().w or 0) - gap),
-                height = strip_bar_h, percent = pct, color = stat_value_color,
-            })
-            if lw then
-                table.insert(g, HorizontalSpan:new{ width = gap })
-                table.insert(g, lw)
-            end
-            return g
-        end
-        local line1 = HorizontalGroup:new{ align = "center",
-            half(text(strip_ch_txt, face, stat_value_color), line_h - trim), sep(line_h - trim),
-            half(text(strip_bk_txt, face, stat_value_color), line_h - trim) }
-        local line2 = HorizontalGroup:new{ align = "center",
-            half(barCell(strip_ch_pct, tostring(strip_ch_pct) .. "%")), sep(),
-            half(barCell(strip_bk_pct, tostring(strip_bk_pct) .. "%")) }
-        strip = VerticalGroup:new{ align = "left", line1, VerticalSpan:new{ width = strip_line_gap }, line2 }
+        strip = buildProgressStrip(cover_w - 2 * inset)
     end
 
     -- The statistics column spans exactly the height of cover + progress
@@ -1746,16 +1768,7 @@ function M.build(card, opts)
             star_size = S(math.floor(stat_value_size * 1.3))
         end
         star_size = math.max(8, math.min(star_size, math.floor(free_w / 5.5)))
-        local stars = HorizontalGroup:new{ align = "center" }
-        local r = math.max(0, math.min(5, math.floor((tonumber(card.rating) or 0) + 0.5)))
-        for i = 1, 5 do
-            local st = icon(i <= r and "star" or "star_outline", star_size, pal)
-            if st then
-                table.insert(stars, st)
-                if i < 5 then table.insert(stars, HorizontalSpan:new{ width = math.floor(star_size * 0.1) }) end
-            end
-        end
-        rating_cell = stars
+        rating_cell = buildRatingStars(star_size)
     end
     local gap = 0
     local stat_y = stats_top

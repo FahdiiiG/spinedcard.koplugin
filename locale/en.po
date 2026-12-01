@@ -683,3 +683,285 @@ msgstr "Dark border in night mode"
 
 msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on."
 msgstr "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on."
+
+msgid "%d lines"
+msgstr "%d lines"
+
+msgid "%d lines up to %%d pages"
+msgstr "%d lines up to %%d pages"
+
+msgid "Up to how many pages: %d lines"
+msgstr "Up to how many pages: %d lines"
+
+msgid "Force aspect ratio"
+msgstr "Force aspect ratio"
+
+msgid "Ratio width: %d"
+msgstr "Ratio width: %d"
+
+msgid "Ratio width"
+msgstr "Ratio width"
+
+msgid "Ratio height: %d"
+msgstr "Ratio height: %d"
+
+msgid "Ratio height"
+msgstr "Ratio height"
+
+msgid "Real book cover: on"
+msgstr "Real book cover: on"
+
+msgid "Real book cover: off"
+msgstr "Real book cover: off"
+
+msgid "Real book cover"
+msgstr "Real book cover"
+
+msgid "Spine"
+msgstr "Spine"
+
+msgid "Spine width: %d%%"
+msgstr "Spine width: %d%%"
+
+msgid "Spine width"
+msgstr "Spine width"
+
+msgid "Spine text"
+msgstr "Spine text"
+
+msgid "Author - Title"
+msgstr "Author - Title"
+
+msgid "Title - Author"
+msgstr "Title - Author"
+
+msgid "File name"
+msgstr "File name"
+
+msgid "Font face"
+msgstr "Font face"
+
+msgid "Font size: %d"
+msgstr "Font size: %d"
+
+msgid "Text lean: %d%%"
+msgstr "Text lean: %d%%"
+
+msgid "Text lean"
+msgstr "Text lean"
+
+msgid "Label opacity: %d%%"
+msgstr "Label opacity: %d%%"
+
+msgid "Label opacity"
+msgstr "Label opacity"
+
+msgid "Dark card: spine brightness %d%%"
+msgstr "Dark card: spine brightness %d%%"
+
+msgid "Spine brightness on a dark card"
+msgstr "Spine brightness on a dark card"
+
+msgid "Dark card: text brightness %d%%"
+msgstr "Dark card: text brightness %d%%"
+
+msgid "Spine text brightness on a dark card"
+msgstr "Spine text brightness on a dark card"
+
+msgid "Text style: white on black"
+msgstr "Text style: white on black"
+
+msgid "Text style: black on white"
+msgstr "Text style: black on white"
+
+msgid "Text direction: down"
+msgstr "Text direction: down"
+
+msgid "Text direction: up"
+msgstr "Text direction: up"
+
+msgid "Cover shape"
+msgstr "Cover shape"
+
+msgid "Cover size: %d%%"
+msgstr "Cover size: %d%%"
+
+msgid "Cover size"
+msgstr "Cover size"
+
+msgid "Aspect ratio"
+msgstr "Aspect ratio"
+
+msgid "Cover edge"
+msgstr "Cover edge"
+
+msgid "Off (rounded corners only)"
+msgstr "Off (rounded corners only)"
+
+msgid "Thin (as thick as a page line)"
+msgstr "Thin (as thick as a page line)"
+
+msgid "Thick (twice a page line)"
+msgstr "Thick (twice a page line)"
+
+msgid "Light card: edge brightness %d%%"
+msgstr "Light card: edge brightness %d%%"
+
+msgid "Edge brightness on a light card"
+msgstr "Edge brightness on a light card"
+
+msgid "Dark card: edge brightness %d%%"
+msgstr "Dark card: edge brightness %d%%"
+
+msgid "Edge brightness on a dark card"
+msgstr "Edge brightness on a dark card"
+
+msgid "Page lines"
+msgstr "Page lines"
+
+msgid "Line thickness: %d px"
+msgstr "Line thickness: %d px"
+
+msgid "Line thickness"
+msgstr "Line thickness"
+
+msgid "Line spacing: %d px"
+msgstr "Line spacing: %d px"
+
+msgid "Line spacing"
+msgstr "Line spacing"
+
+msgid "Line length: %d%% of cover width"
+msgstr "Line length: %d%% of cover width"
+
+msgid "Line length"
+msgstr "Line length"
+
+msgid "Line color"
+msgstr "Line color"
+
+msgid "Show line tiers"
+msgstr "Show line tiers"
+
+msgid "Pages per tier"
+msgstr "Pages per tier"
+
+msgid "Progress bookmark"
+msgstr "Progress bookmark"
+
+msgid "Show progress bookmark"
+msgstr "Show progress bookmark"
+
+msgid "Tracking"
+msgstr "Tracking"
+
+msgid "Along the page and up the stack"
+msgstr "Along the page and up the stack"
+
+msgid "Along the page only"
+msgstr "Along the page only"
+
+msgid "Up the stack only"
+msgstr "Up the stack only"
+
+msgid "Thickness"
+msgstr "Thickness"
+
+msgid "Thin"
+msgstr "Thin"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "Thick"
+msgstr "Thick"
+
+msgid "Custom"
+msgstr "Custom"
+
+msgid "Custom width: %d%% of cover"
+msgstr "Custom width: %d%% of cover"
+
+msgid "Custom ribbon width"
+msgstr "Custom ribbon width"
+
+msgid "Length"
+msgstr "Length"
+
+msgid "Short"
+msgstr "Short"
+
+msgid "Long"
+msgstr "Long"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Lighter"
+msgstr "Lighter"
+
+msgid "Darker"
+msgstr "Darker"
+
+msgid "Edge highlights"
+msgstr "Edge highlights"
+
+msgid "Finished books"
+msgstr "Finished books"
+
+msgid "Half bookmark at the start"
+msgstr "Half bookmark at the start"
+
+msgid "Full bookmark at the start"
+msgstr "Full bookmark at the start"
+
+msgid "Full bookmark at the end"
+msgstr "Full bookmark at the end"
+
+msgid "Half bookmark at the end"
+msgstr "Half bookmark at the end"
+
+msgid "No bookmark"
+msgstr "No bookmark"
+
+msgid "Unopened books"
+msgstr "Unopened books"
+
+msgid "Half bookmark"
+msgstr "Half bookmark"
+
+msgid "Full bookmark"
+msgstr "Full bookmark"
+
+msgid "Spined Card"
+msgstr "Spined Card"
+
+msgid "Spined Card is up to date."
+msgstr "Spined Card is up to date."
+
+msgid "Spined Card updated to v"
+msgstr "Spined Card updated to v"
+
+msgid "Spined Card: preview"
+msgstr "Spined Card: preview"
+
+msgid "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
+msgstr "This will clear the development branch setting and install the latest stable release of Spined Card, then restart KOReader. Continue?"
+
+msgid "Spined Card update available: v"
+msgstr "Spined Card update available: v"
+
+msgid "Also copy to a shared folder\xE2\x80\xA6"
+msgstr "Also copy to a shared folder\xE2\x80\xA6"
+
+msgid "Show progress under cover"
+msgstr "Show progress under cover"
+
+msgid "Show rating"
+msgstr "Show rating"
+
+msgid "Maximum quote lines"
+msgstr "Maximum quote lines"
+
+msgid "Values above the maximum are set to the maximum."
+msgstr "Values above the maximum are set to the maximum."

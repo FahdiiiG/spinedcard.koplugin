@@ -945,6 +945,12 @@ function M.collectFromFile(file, ui)
         card.total_pages = card.stats_pages
         card.current_page = Math.round(card.stats_pages * card.percent / 100)
     end
+    local cached = Cache.load()
+    if cached and cached.file == file then
+        if not card.chapter_pages_read then card.chapter_pages_read = cached.chapter_pages_read end
+        if not card.chapter_pages_total then card.chapter_pages_total = cached.chapter_pages_total end
+        if not card.chapter_pages_left then card.chapter_pages_left = cached.chapter_pages_left end
+    end
 
     carryOverCoverInfo(card)
     ensureCover(card, ui)
