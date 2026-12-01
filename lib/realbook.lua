@@ -381,12 +381,11 @@ local function render(cover_bb, box_w, box_h, opts)
         img_h = floor(cover_bb:getHeight() * scale)
     end
     local pct = get("cover_scale_pct") / 100
-    local soff = max(0, floor(tonumber(opts.shadow) or 0))
-    local cover_w = max(1, floor((img_w - soff) * pct))
-    local cover_h = max(1, floor((img_h - soff) * pct))
+    local cover_w = max(1, floor(img_w * pct))
+    local cover_h = max(1, floor(img_h * pct))
 
-    local total_w = strip_w + cover_w + soff
-    local total_h = l_total + cover_h + soff
+    local total_w = strip_w + cover_w
+    local total_h = l_total + cover_h
     local cover_x, cover_y = strip_w, l_total
 
     local ok_dev, Device = pcall(require, "device")
@@ -404,47 +403,6 @@ local function render(cover_bb, box_w, box_h, opts)
     local ot = style == "off" and 0 or (style == "thin" and page_thick or page_thick * 2)
     local base = max(ot, page_thick)
     local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
-
-    -- Seamless single-tone drop shadow behind the cover body:
-    -- Starts flush at the top-right page/cover junction (slanted down-right),
-    -- wraps seamlessly around the rounded bottom-right corner (no white gap,
-    -- no 2nd border), and slants parallel to the 30-deg spine at bottom-left.
-    local shadow_sc = nil
-    if soff > 0 then
-        local sc = opts.shadow_color or Blitbuffer.Color8(0x99)
-        if follow and night then
-            sc = sc.invert and sc:invert() or Blitbuffer.Color8(0xFF - (sc.a or 0))
-        end
-        shadow_sc = sc
-        local cx_r = cover_x + cover_w - r
-        local cy_tr = cover_y + r
-        local cy_br = cover_y + cover_h - 1 - r
-        -- Right-side shadow starts at cy_tr (where the rounded top-right
-        -- corner turns into the vertical right edge of the book)
-        for y_row = cy_tr, cy_br do
-            local lead = min(soff, y_row - cy_tr + 1)
-            local rx_end = cover_x + cover_w - 1 + lead
-            if rx_end >= cx_r then
-                bb:paintRect(cx_r, y_row, rx_end - cx_r + 1, 1, sc)
-            end
-        end
-        -- Seamless rounded bottom-right corner (outer radius r + soff)
-        local r_sh = r + soff
-        for dy = 0, r_sh do
-            local dx = min(r_sh - 1, floor(math.sqrt(max(0, r_sh * r_sh - dy * dy)) + 0.5))
-            local y_row = cy_br + dy
-            if y_row < cover_y + cover_h then
-                bb:paintRect(cx_r, y_row, dx + 1, 1, sc)
-            else
-                local dy_bot = y_row - (cover_y + cover_h)
-                local lx = cover_x + floor((dy_bot + 1) * 1.732)
-                local rx = cx_r + dx
-                if rx >= lx then
-                    bb:paintRect(lx, y_row, rx - lx + 1, 1, sc)
-                end
-            end
-        end
-    end
 
     local scaled = cover_bb:scale(cover_w, cover_h)
     if follow and night then scaled:invert() end   -- shown natural after the panel inverts
@@ -494,7 +452,7 @@ local function render(cover_bb, box_w, box_h, opts)
             if dy > 0 then
                 local row_br = cy_br + dy
                 if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_br, ring_len, 1, edge_color) end
-                if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, shadow_sc or bg) end
+                if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, bg) end
             end
         end
     end
