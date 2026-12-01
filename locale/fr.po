@@ -1038,3 +1038,21 @@ msgstr "Supprimer une disposition"
 
 msgid "Presets"
 msgstr "Préréglages"
+
+msgid "Highlighted quote (italic)"
+msgstr "Citation surlignée (italique)"
+
+msgid "Mixed format text (custom italic font)"
+msgstr "Texte mixte (police italique personnalisée)"
+
+msgid "Italic font"
+msgstr "Police italique"
+
+msgid "Capture formatting in new highlights"
+msgstr "Capturer le format des nouveaux surlignages"
+
+msgid "Refresh existing highlights"
+msgstr "Actualiser les surlignages existants"
+
+msgid "Updated %d of %d highlights with formatting."
+msgstr "%d surlignages sur %d mis à jour avec le formatage."

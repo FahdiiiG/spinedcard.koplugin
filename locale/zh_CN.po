@@ -1038,3 +1038,21 @@ msgstr "删除自定义布局"
 
 msgid "Presets"
 msgstr "预设"
+
+msgid "Highlighted quote (italic)"
+msgstr "高亮引文（斜体）"
+
+msgid "Mixed format text (custom italic font)"
+msgstr "混合格式文本（自定义斜体字体）"
+
+msgid "Italic font"
+msgstr "斜体字体"
+
+msgid "Capture formatting in new highlights"
+msgstr "捕获新高亮的格式"
+
+msgid "Refresh existing highlights"
+msgstr "刷新现有高亮"
+
+msgid "Updated %d of %d highlights with formatting."
+msgstr "已为 %d / %d 条高亮更新格式。"

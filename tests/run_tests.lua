@@ -21,11 +21,11 @@ end
 local lua_files = {
     "_meta.lua", "main.lua", "pluginutil.lua",
     "lib/bookdata.lua", "lib/cache.lua", "lib/colors.lua", "lib/fonts.lua",
-    "lib/locale.lua", "lib/pngexport.lua", "lib/prefs.lua", "lib/realbook.lua",
+    "lib/highlight_formatter.lua", "lib/locale.lua", "lib/pngexport.lua", "lib/prefs.lua", "lib/realbook.lua",
     "lib/screensaver.lua", "lib/statsdb.lua", "lib/updater.lua", "lib/wallpaper.lua",
     "views/about.lua", "views/card_view.lua",
     "widgets/colorwheelwidget.lua", "widgets/coverframe.lua",
-    "widgets/statcell.lua", "widgets/svgicon.lua",
+    "widgets/richtextbox.lua", "widgets/statcell.lua", "widgets/svgicon.lua",
 }
 for _, f in ipairs(lua_files) do
     local chunk, err = loadfile(f)
@@ -128,6 +128,50 @@ assert_eq(Fonts.resolveStyledName("NotoSans-Regular.ttf", true), "NotoSans-Itali
 assert_eq(Fonts.resolveStyledName("NotoSans-Italic.ttf", false), "NotoSans-Regular.ttf", "Italic -> Regular")
 assert_eq(Fonts.resolveStyledName("NotoSerif-Bold.ttf", true), "NotoSerif-BoldItalic.ttf", "Bold -> BoldItalic")
 assert_eq(Fonts.resolveStyledName("CustomFont.ttf", true), "CustomFont-Italic.ttf", "Custom -> Custom-Italic")
+
+-- 5. Test RichTextBox HTML parsing and inline word wrapping
+package.preload["ui/widget/widget"] = function()
+    return {
+        extend = function(_, t)
+            local cls = t or {}
+            cls.__index = cls
+            function cls:new(o)
+                o = setmetatable(o or {}, cls)
+                if o.init then o:init() end
+                return o
+            end
+            return cls
+        end,
+    }
+end
+package.preload["ui/rendertext"] = function()
+    return {
+        sizeUtf8Text = function(_, _x, _w, _face, text)
+            return { x = #text * 8, y_top = 12, y_bottom = 3 }
+        end,
+        renderUtf8Text = function(_, _bb, _x, _b, _face, text)
+            return #text * 8
+        end,
+    }
+end
+
+local RichTextBox = assert(loadfile("widgets/richtextbox.lua"))()
+local clean, segs = RichTextBox.parseHtml("this text <i>contains italic</i> as well")
+assert_eq(clean, "this text contains italic as well", "parseHtml clean text")
+assert_eq(#segs, 3, "parseHtml splits into 3 runs")
+assert_eq(segs[1].style, nil, "segment 1 regular")
+assert_eq(segs[2].text, "contains italic", "segment 2 text")
+assert_eq(segs[2].style, "italic", "segment 2 italic")
+assert_eq(segs[3].style, nil, "segment 3 regular")
+
+local rtb = RichTextBox:new{
+    segments = segs,
+    faces = { regular = { size = 15 }, italic = { size = 15 } },
+    width = 120,
+    line_height = 20,
+    max_lines = 2,
+}
+assert_eq(rtb:getSize().h, 40, "RichTextBox truncates to max_lines=2 (40px)")
 
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

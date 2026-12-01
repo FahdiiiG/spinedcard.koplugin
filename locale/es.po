@@ -1038,3 +1038,21 @@ msgstr "Eliminar diseño personalizado"
 
 msgid "Presets"
 msgstr "Preajustes"
+
+msgid "Highlighted quote (italic)"
+msgstr "Cita resaltada (cursiva)"
+
+msgid "Mixed format text (custom italic font)"
+msgstr "Texto mixto (fuente cursiva personalizada)"
+
+msgid "Italic font"
+msgstr "Fuente cursiva"
+
+msgid "Capture formatting in new highlights"
+msgstr "Capturar formato en nuevos resaltados"
+
+msgid "Refresh existing highlights"
+msgstr "Actualizar resaltados existentes"
+
+msgid "Updated %d of %d highlights with formatting."
+msgstr "Se actualizaron %d de %d resaltados con formato."

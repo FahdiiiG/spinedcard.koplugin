@@ -59,6 +59,7 @@ local Colors  = loadModule("lib/colors.lua", { PluginUtil = PluginUtil, Locale =
 local Fonts   = loadModule("lib/fonts.lua",  { PluginUtil = PluginUtil, Locale = Locale, Prefs = Prefs })
 local Wallpaper = loadModule("lib/wallpaper.lua", { PluginUtil = PluginUtil, Locale = Locale, Prefs = Prefs })
 local RealBook = loadModule("lib/realbook.lua", { Prefs = Prefs, Locale = Locale })
+local HighlightFormatter = loadModule("lib/highlight_formatter.lua", { Prefs = Prefs })
 local CardView = loadModule("views/card_view.lua", {
     PluginUtil = PluginUtil, Locale = Locale, Prefs = Prefs, Cache = Cache, Colors = Colors, Fonts = Fonts,
     Wallpaper = Wallpaper, RealBook = RealBook,
@@ -211,6 +212,9 @@ function BookCard:_cancelOpenExport()
 end
 
 function BookCard:onReaderReady()
+    if HighlightFormatter then
+        pcall(HighlightFormatter.init, self.ui)
+    end
     self:_cancelOpenExport()
     if not (PngExport.isEnabled() and PngExport.exportOnOpen()) then return end
     local ui = self.ui
@@ -245,6 +249,9 @@ end
 -- independent, since image export is the one that matters on Android,
 -- where the native sleep screen never appears at all (see lib/pngexport.lua).
 function BookCard:onCloseDocument()
+    if HighlightFormatter then
+        pcall(HighlightFormatter.cleanup)
+    end
     self:_cancelOpenExport()
     if not (Sleep.isSelected() or PngExport.isEnabled()) then return end
     local ok, err = pcall(function()
@@ -752,6 +759,29 @@ function BookCard:addToMainMenu(menu_items)
             {
                 text = _("Chapter line style"),
                 sub_item_table = styleSubMenu(CardView.SETTING_CHAPTER_STYLE, "italic"),
+            },
+            {
+                text = _("Capture formatting in new highlights"),
+                checked_func = function() return HighlightFormatter.isEnabled() end,
+                keep_menu_open = true,
+                separator = true,
+                callback = function(touchmenu_instance)
+                    HighlightFormatter.setEnabled(not HighlightFormatter.isEnabled())
+                    if touchmenu_instance and touchmenu_instance.updateItems then
+                        touchmenu_instance:updateItems()
+                    end
+                end,
+            },
+            {
+                text = _("Refresh existing highlights"),
+                keep_menu_open = true,
+                callback = function()
+                    local updated, total = HighlightFormatter.refreshExistingHighlights(self.ui)
+                    UIManager:show(InfoMessage:new{
+                        text = string.format(_("Updated %d of %d highlights with formatting."), updated, total),
+                        timeout = 3,
+                    })
+                end,
             },
         },
         separator = true,

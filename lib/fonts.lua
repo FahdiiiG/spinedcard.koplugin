@@ -75,6 +75,7 @@ local DEFAULT_NAME = {
     author       = "NotoSans-Regular.ttf",
     series       = "NotoSans-Bold.ttf",
     quote        = "NotoSans-Regular.ttf",
+    quote_italic = "NotoSans-Italic.ttf",
     chapter_line = "NotoSans-Italic.ttf",
     stat_value   = "NotoSans-Bold.ttf",
     stat_label   = "NotoSans-Regular.ttf",
@@ -105,6 +106,7 @@ local SPINNER_START_SIZE = {
 
 local SETTINGS_NAME_PREFIX = "bookcard_font_name_"
 local SETTINGS_SIZE_PREFIX = "bookcard_font_size_"
+local SETTING_QUOTE_MIXED  = "bookcard_quote_mixed_font"
 
 local MIN_SIZE, MAX_SIZE = 6, 60
 
@@ -159,9 +161,22 @@ function M.setSize(key, size)
     return true
 end
 
+function M.isQuoteMixedFont()
+    return Prefs.readBool(SETTING_QUOTE_MIXED, false)
+end
+
+function M.setQuoteMixedFont(v)
+    saveSetting(SETTING_QUOTE_MIXED, v and true or false)
+end
+
 function M.resetToDefault(key)
     saveSetting(SETTINGS_NAME_PREFIX .. key, nil)
     saveSetting(SETTINGS_SIZE_PREFIX .. key, nil)
+    if key == "quote" then
+        saveSetting(SETTINGS_NAME_PREFIX .. "quote_italic", nil)
+        saveSetting(SETTING_QUOTE_MIXED, nil)
+        M._invalidate("quote_italic")
+    end
     M._invalidate(key)
 end
 
@@ -282,6 +297,14 @@ function M.getStyledFace(key, explicit_size, want_italic)
         if _at_cache[ck] then return _at_cache[ck] end
     end
     return explicit_size and M.getFaceAt(key, size) or M.getFace(key, size)
+end
+
+function M.getQuoteItalicFace(size)
+    size = size or M.getSize("quote") or DEFAULT_SIZE.quote or 15
+    if M.isQuoteMixedFont() then
+        return M.getFaceAt("quote_italic", size)
+    end
+    return M.getStyledFace("quote", size, true)
 end
 
 -- Menu ---------------------------------------------------------------
@@ -591,6 +614,7 @@ function labelFor(key)
         author     = _("Author"),
         series     = _("Series"),
         quote        = _("Highlighted quote"),
+        quote_italic = _("Highlighted quote (italic)"),
         chapter_line = _("Chapter line"),
         stat_value   = _("Statistics values"),
         stat_label = _("Statistics labels"),
@@ -627,7 +651,7 @@ local function sizeText(key)
 end
 
 local function roleSubItemTable(key, on_change)
-    return {
+    local items = {
         {
             text_func = function()
                 return _("Font") .. ": " .. displayStem(M.getName(key) or M.getDefaultName(key))
@@ -646,17 +670,41 @@ local function roleSubItemTable(key, on_change)
                 showSizeSpinner(key, touchmenu_instance, on_change)
             end,
         },
-        {
-            text = _("Reset to default"),
+    }
+    if key == "quote" then
+        table.insert(items, {
+            text = _("Mixed format text (custom italic font)"),
+            checked_func = function() return M.isQuoteMixedFont() end,
             keep_menu_open = true,
             separator = true,
             callback = function(touchmenu_instance)
-                M.resetToDefault(key)
+                M.setQuoteMixedFont(not M.isQuoteMixedFont())
                 if touchmenu_instance then touchmenu_instance:updateItems() end
                 if on_change then on_change() end
             end,
-        },
-    }
+        })
+        table.insert(items, {
+            text_func = function()
+                return _("Italic font") .. ": " .. displayStem(M.getName("quote_italic") or M.getDefaultName("quote_italic"))
+            end,
+            enabled_func = function() return M.isQuoteMixedFont() end,
+            keep_menu_open = true,
+            callback = function(touchmenu_instance)
+                showFontPickerMenu("quote_italic", touchmenu_instance, on_change)
+            end,
+        })
+    end
+    table.insert(items, {
+        text = _("Reset to default"),
+        keep_menu_open = true,
+        separator = true,
+        callback = function(touchmenu_instance)
+            M.resetToDefault(key)
+            if touchmenu_instance then touchmenu_instance:updateItems() end
+            if on_change then on_change() end
+        end,
+    })
+    return items
 end
 
 local function groupSubItemTable(keys, on_change)

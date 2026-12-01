@@ -207,22 +207,31 @@ end
 -- entries that actually carry highlighted text, since a random EMPTY
 -- "quote" would be worse than showing none.
 local function collectHighlightTexts(ds)
-    local texts, chaps = {}, {}      -- chaps[i] = chapter title of texts[i] (or nil)
-    local function add(raw, chapter)
+    local texts, chaps, formats = {}, {}, {}      -- chaps[i] = chapter title, formats[i] = format metadata (or false)
+    local function add(raw, chapter, formatted_html)
         if type(raw) ~= "string" then return end
         local trimmed = raw:match("^%s*(.-)%s*$")
         if trimmed ~= "" then
             texts[#texts + 1] = trimmed
             chaps[#texts] = type(chapter) == "string" and chapter or nil
+            if type(formatted_html) == "string" and formatted_html ~= "" then
+                formats[#texts] = { type = "html", data = formatted_html }
+            elseif trimmed:match("<[iIeEbBsS]") then
+                formats[#texts] = { type = "html", data = trimmed }
+            else
+                formats[#texts] = false
+            end
         end
     end
 
     local annotations = ds:readSetting("annotations")
     if type(annotations) == "table" then
         for _, item in ipairs(annotations) do
-            if type(item) == "table" and item.drawer then add(item.text, item.chapter) end
+            if type(item) == "table" and item.drawer then
+                add(item.text, item.chapter, item.formatted_html)
+            end
         end
-        return texts, chaps
+        return texts, chaps, formats
     end
     local highlight = ds:readSetting("highlight")
     if type(highlight) == "table" then
@@ -239,12 +248,14 @@ local function collectHighlightTexts(ds)
             local items = highlight[page]
             if type(items) == "table" then
                 for _, item in ipairs(items) do
-                    if type(item) == "table" then add(item.text, item.chapter) end
+                    if type(item) == "table" then
+                        add(item.text, item.chapter, item.formatted_html)
+                    end
                 end
             end
         end
     end
-    return texts, chaps
+    return texts, chaps, formats
 end
 
 -- One random highlighted quote for `ds`, or nil if the book has none.
@@ -298,7 +309,7 @@ end
 -- complete quotes as fit. nil when the book has none.
 local QUOTE_POOL_MAX = 25
 local function pickQuotePool(ds, toc)
-    local ok, texts, chaps = pcall(collectHighlightTexts, ds)
+    local ok, texts, chaps, formats = pcall(collectHighlightTexts, ds)
     if not ok or #texts == 0 then return nil end
     local order = {}
     for i = 1, #texts do order[i] = i end
@@ -306,14 +317,15 @@ local function pickQuotePool(ds, toc)
         local j = math.random(i)
         order[i], order[j] = order[j], order[i]
     end
-    local out_t, out_c, out_o = {}, {}, {}
+    local out_t, out_c, out_o, out_f = {}, {}, {}, {}
     for k = 1, math.min(#order, QUOTE_POOL_MAX) do
         local i = order[k]
         out_t[k] = texts[i]
         out_c[k] = chapterLabel(chaps and chaps[i]) or false
         out_o[k] = i            -- position in the book (1 = earliest highlight)
+        out_f[k] = (formats and formats[i]) or false
     end
-    return out_t, out_c, out_o
+    return out_t, out_c, out_o, out_f
 end
 
 -- The statistics plugin's per-page cap (settings > statistics > max_sec).
@@ -371,7 +383,7 @@ function M.readSidecar(file)
     sc.props = ds:readSetting("doc_props")
     sc.highlights = countHighlights(ds)
     sc.quote = pickRandomQuote(ds)
-    sc.quotes, sc.quote_chapters, sc.quote_orders = pickQuotePool(ds)
+    sc.quotes, sc.quote_chapters, sc.quote_orders, sc.quote_formats = pickQuotePool(ds)
     return sc
 end
 
@@ -872,7 +884,7 @@ function M.collectLive(ui)
         local ok_hl, hl = pcall(countHighlights, ui.doc_settings)
         if ok_hl then card.highlights_count = hl end
         card.quote_text = pickRandomQuote(ui.doc_settings)
-        card.quote_texts, card.quote_chapters, card.quote_orders = pickQuotePool(ui.doc_settings)
+        card.quote_texts, card.quote_chapters, card.quote_orders, card.quote_formats = pickQuotePool(ui.doc_settings)
     end
 
     local book_id = stats and stats.id_curr_book
@@ -925,6 +937,7 @@ function M.collectFromFile(file, ui)
     card.quote_texts = sc.quotes
     card.quote_chapters = sc.quote_chapters
     card.quote_orders = sc.quote_orders
+    card.quote_formats = sc.quote_formats
 
     StatsDb.withDb(nil, function(conn)
         local book_id = findBookId(conn, file, sc, props.title, props.authors)
@@ -976,6 +989,7 @@ function M.prepare(card)
         card.quote_texts = sc.quotes
         card.quote_chapters = sc.quote_chapters
         card.quote_orders = sc.quote_orders
+        card.quote_formats = sc.quote_formats
     end
     -- The snapshot is taken in onCloseDocument, which runs BEFORE the
     -- statistics plugin writes the last page (its own onCloseDocument does

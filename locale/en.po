@@ -1037,3 +1037,21 @@ msgstr "Delete custom layout"
 
 msgid "Presets"
 msgstr "Presets"
+
+msgid "Highlighted quote (italic)"
+msgstr "Highlighted quote (italic)"
+
+msgid "Mixed format text (custom italic font)"
+msgstr "Mixed format text (custom italic font)"
+
+msgid "Italic font"
+msgstr "Italic font"
+
+msgid "Capture formatting in new highlights"
+msgstr "Capture formatting in new highlights"
+
+msgid "Refresh existing highlights"
+msgstr "Refresh existing highlights"
+
+msgid "Updated %d of %d highlights with formatting."
+msgstr "Updated %d of %d highlights with formatting."

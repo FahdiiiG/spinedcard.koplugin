@@ -70,6 +70,7 @@ local Screen = Device.screen
 
 local StatCell      = deps.PluginUtil.load("widgets/statcell.lua")
 local CoverFrame    = deps.PluginUtil.load("widgets/coverframe.lua")
+local RichTextBox   = deps.PluginUtil.load("widgets/richtextbox.lua")
 local SvgIcon       = deps.PluginUtil.load("widgets/svgicon.lua")
 
 local _  = Locale._
@@ -1166,14 +1167,17 @@ function M.build(card, opts)
             local src = type(card.quote_texts) == "table" and card.quote_texts or { card.quote_text }
             local chaps = type(card.quote_texts) == "table" and card.quote_chapters or nil
             local orders = type(card.quote_texts) == "table" and card.quote_orders or nil
+            local formats = type(card.quote_texts) == "table" and card.quote_formats or nil
             for i, t in ipairs(src) do
                 if type(t) == "string" and t:match("%S") then
                     local c = chaps and chaps[i]
+                    local fmt = formats and formats[i]
                     pool[#pool + 1] = {
                         text = "\u{201C}" .. stripOuterQuotes((t:gsub("%s+", " "))) .. "\u{201D}",
                         chap = (quote_max_lines >= 2 and type(c) == "string" and c ~= "")
                             and chapterDisplayName(c) or nil,   -- no room for it at 1 line
                         ord = tonumber(orders and orders[i]) or i,
+                        format_data = type(fmt) == "table" and fmt or nil,
                     }
                 end
             end
@@ -1185,7 +1189,44 @@ function M.build(card, opts)
                 local quote_bar_w = S(2)
                 local quote_gap_w = S(6)
                 local text_w = quote_max_w - quote_bar_w - quote_gap_w
-                local function newQuoteBox(txt, n_lines)
+                local base_qname = Fonts.getName("quote") or Fonts.getDefaultName("quote") or "NotoSans-Regular.ttf"
+                local quote_faces = {
+                    regular = quote_face,
+                    italic = Fonts.getQuoteItalicFace(quote_face.size),
+                    bold = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-Bold."), quote_face.size),
+                    bold_italic = Fonts.getFaceByName(base_qname:gsub("%-Regular%.", "-BoldItalic."), quote_face.size),
+                }
+                local function newQuoteBox(txt, n_lines, format_info)
+                    local fg = wallpaper_bg and Blitbuffer.COLOR_BLACK or quote_color
+                    local bg = wallpaper_bg and Blitbuffer.COLOR_WHITE or pal.bg
+                    if format_info and type(format_info) == "table"
+                       and format_info.type == "html" and type(format_info.data) == "string" then
+                        local wrapped = "\u{201C}" .. stripOuterQuotes((format_info.data:gsub("%s+", " "))) .. "\u{201D}"
+                        local clean_text, segments = RichTextBox.parseHtml(wrapped, txt)
+                        if #segments > 1 then
+                            return RichTextBox:new{
+                                segments = segments,
+                                faces = quote_faces,
+                                width = text_w,
+                                line_height = quote_line_h,
+                                max_lines = n_lines,
+                                fgcolor = fg,
+                            }
+                        elseif #segments == 1 and segments[1].style then
+                            return TextBoxWidget:new{
+                                text = clean_text,
+                                face = quote_faces[segments[1].style] or quote_face,
+                                width = text_w,
+                                height = n_lines and (n_lines * quote_line_h) or nil,
+                                height_adjust = n_lines and true or nil,
+                                height_overflow_show_ellipsis = true,
+                                alignment = "left",
+                                justified = true,
+                                fgcolor = fg,
+                                bgcolor = bg,
+                            }
+                        end
+                    end
                     return TextBoxWidget:new{
                         text = txt,
                         face = quote_face,
@@ -1195,8 +1236,8 @@ function M.build(card, opts)
                         height_overflow_show_ellipsis = true,
                         alignment = "left",
                         justified = true,
-                        fgcolor = wallpaper_bg and Blitbuffer.COLOR_BLACK or quote_color,
-                        bgcolor = wallpaper_bg and Blitbuffer.COLOR_WHITE or pal.bg,
+                        fgcolor = fg,
+                        bgcolor = bg,
                     }
                 end
                 -- One quote = one "unit": the quote text with its chapter line
@@ -1241,7 +1282,7 @@ function M.build(card, opts)
                     }
                 end
                 for _i, q in ipairs(pool) do
-                    local w = newQuoteBox(q.text, nil)
+                    local w = newQuoteBox(q.text, nil, q.format_data)
                     q.lines = math.max(1, math.floor(w:getSize().h / quote_line_h + 0.5))
                     pcall(function() w:free() end)
                     q.chap_w = q.chap and newChapterLine(q.chap) or nil
@@ -1286,7 +1327,7 @@ function M.build(card, opts)
                         local ch_h = q.chap_w and q.chap_w:getSize().h or 0
                         n = math.max(1, math.floor((area_h - ch_h + q.trim) / quote_line_h))
                     end
-                    local quote_widget = newQuoteBox(q.text, n)
+                    local quote_widget = newQuoteBox(q.text, n, q.format_data)
                     quote_widget = Wallpaper.mask(wallpaper_bg ~= nil, quote_widget, quote_color)
                     local qbox = quote_widget
                     if q.trim > 0 then

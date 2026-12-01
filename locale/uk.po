@@ -1100,3 +1100,21 @@ msgstr "Видалити власний макет"
 
 msgid "Presets"
 msgstr "Пресети"
+
+msgid "Highlighted quote (italic)"
+msgstr "Виділена цитата (курсив)"
+
+msgid "Mixed format text (custom italic font)"
+msgstr "Змішане форматування (власний курсив)"
+
+msgid "Italic font"
+msgstr "Курсивний шрифт"
+
+msgid "Capture formatting in new highlights"
+msgstr "Зберігати форматування нових виділень"
+
+msgid "Refresh existing highlights"
+msgstr "Оновити наявні виділення"
+
+msgid "Updated %d of %d highlights with formatting."
+msgstr "Оновлено %d з %d виділень із форматуванням."
