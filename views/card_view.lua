@@ -332,7 +332,7 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
     end
 
     if card.has_cover ~= false and Cache.hasCover() then
-        local ok, widget, w, h = pcall(function()
+        local ok, widget, w, h, builtin_shadow = pcall(function()
             local RenderImage = require("ui/renderimage")
             local bb = RenderImage:renderImageFile(Cache.coverPath(), false, nil, nil)
             if not bb then error("cover could not be decoded") end
@@ -343,6 +343,8 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
                     progress = card.percent and (card.percent / 100) or nil,
                     finished = (card.status == "complete") or (card.finished == true),
                     night = Screen.night_mode == true, flip = pal.flip, dark = pal.dark,
+                    shadow = soff,
+                    shadow_color = soff > 0 and Colors.getColor("shadow", CoverFrame.SHADOW_GRAY) or nil,
                 })
                 if rb then
                     bb:free()
@@ -355,9 +357,7 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
                         original_in_nightmode = not RealBook.followsNightMode(),
                     }
                     rimg:getSize()
-                    -- Real-book cover has its own board edge (cover_edge) and
-                    -- never draws an external CoverFrame.Shadow.
-                    return rimg, rw, rh, true
+                    return rimg, rw, rh, soff > 0
                 end
             end
             local scale = math.min(box_w / bb:getWidth(), box_h / bb:getHeight())
@@ -373,7 +373,7 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
             img:getSize()
             return framed(img, iw, ih)
         end)
-        if ok then return widget, w, h end
+        if ok then return widget, w, h, builtin_shadow end
         logger.warn("BookCard: cover failed:", widget)
     end
 
@@ -1498,7 +1498,7 @@ function M.build(card, opts)
         local cover_c, cover_w_c, cover_h_c, builtin_shadow_c = buildCover(
             card, available_w - shadow_off_c, cover_max_h_c, pal, shadow_off_c, cover_restore_c)
         local ext_shadow_c = (show_cover_shadow_c and not builtin_shadow_c) and shadow_off_c or 0
-        local book_w_c = cover_w_c
+        local book_w_c = cover_w_c - (builtin_shadow_c and shadow_off_c or 0)
 
         local reach_w = cover_w_c + ext_shadow_c
         local text_max_w_c = reach_w - (backdrop_active and 2 * TEXT_BACKDROP_PAD_H or 0)
@@ -1743,7 +1743,7 @@ function M.build(card, opts)
     local cover_restore = wallpaper_bg and Wallpaper.restore or nil
     local cover, cover_w, cover_h, builtin_shadow = buildCover(card, left_w - shadow_off, cover_max_h, pal, shadow_off, cover_restore)
     local ext_shadow = (show_cover_shadow and not builtin_shadow) and shadow_off or 0
-    local book_w = cover_w
+    local book_w = cover_w - (builtin_shadow and shadow_off or 0)
 
     -- Progress strip, exactly as wide as the cover, two lines on one grid:
     --   chapter read/total (left) | book read/total (left)
