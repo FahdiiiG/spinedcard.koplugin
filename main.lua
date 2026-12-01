@@ -1030,6 +1030,10 @@ function BookCard:addToMainMenu(menu_items)
                             rounded,
                             {
                                 text = _("Cover border"),
+                                help_text = _("Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."),
+                                enabled_func = function()
+                                    return not (RealBook and Prefs.readBool(CardView.SETTING_REAL_BOOK, true))
+                                end,
                                 checked_func = function()
                                     return Prefs.readBool(CardView.SETTING_COVER_BORDER, true)
                                 end,
@@ -1041,9 +1045,10 @@ function BookCard:addToMainMenu(menu_items)
                             },
                             {
                                 text = _("Dark border in night mode"),
-                                help_text = _("When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on."),
+                                help_text = _("When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."),
                                 enabled_func = function()
-                                    return Prefs.readBool(CardView.SETTING_COVER_BORDER, true)
+                                    return not (RealBook and Prefs.readBool(CardView.SETTING_REAL_BOOK, true))
+                                        and Prefs.readBool(CardView.SETTING_COVER_BORDER, true)
                                 end,
                                 checked_func = function()
                                     return Prefs.readBool(CardView.SETTING_COVER_BORDER, true)

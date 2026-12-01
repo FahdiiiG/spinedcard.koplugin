@@ -1055,3 +1055,9 @@ msgstr "Refresh existing highlights"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "Updated %d of %d highlights with formatting."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."

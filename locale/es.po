@@ -1056,3 +1056,9 @@ msgstr "Actualizar resaltados existentes"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "Se actualizaron %d de %d resaltados con formato."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Se aplica cuando «Portada de libro real» está desactivada. Si está activada, use Forma de portada > Borde de portada."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "Cuando la tarjeta es oscura, dibuja el marco en casi negro en lugar de blanco. Requiere «Borde de portada» activado (y «Portada de libro real» desactivada)."

@@ -1118,3 +1118,9 @@ msgstr "Оновити наявні виділення"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "Оновлено %d з %d виділень із форматуванням."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Застосовується, коли «Обкладинка реальної книги» вимкнена. Інакше використовуйте Форма обкладинки > Край обкладинки."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "На темній картці малює рамку майже чорною замість білої. Потрібно увімкнути «Рамка обкладинки» (і вимкнути «Обкладинка реальної книги»)."

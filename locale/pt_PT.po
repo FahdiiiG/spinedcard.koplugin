@@ -1056,3 +1056,9 @@ msgstr "Atualizar destaques existentes"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "%d de %d destaques atualizados com formatação."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Aplica-se quando "Capa de livro real" está desativada. Quando ativada, use Formato da capa > Borda da capa."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "Quando o cartão está escuro, desenha a moldura em quase preto em vez de branco. Requer "Borda da capa" ativada (e "Capa de livro real" desativada)."

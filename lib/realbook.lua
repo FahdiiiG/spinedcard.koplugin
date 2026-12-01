@@ -403,7 +403,8 @@ local function render(cover_bb, box_w, box_h, opts)
     local style = get("edge_style")
     local ot = style == "off" and 0 or (style == "thin" and page_thick or page_thick * 2)
     local base = max(ot, page_thick)
-    local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
+    local rounded = opts.rounded ~= false
+    local r = rounded and max(base, min(base * 4, floor(min(cover_w, cover_h) / 4))) or 0
 
     local shadow_sc = nil
     if soff > 0 then
@@ -471,23 +472,25 @@ local function render(cover_bb, box_w, box_h, opts)
                 bb:paintRect(right_edge - ot + 1, cy_tr, ot, cy_br - cy_tr + 1, edge_color)
             end
         end
-        for dy = 0, r do
-            local outer_dx = floor(math.sqrt(max(0, r * r - dy * dy)) + 0.5)
-            local inner_dx = r_inner > 0
-                and floor(math.sqrt(max(0, r_inner * r_inner - dy * dy)) + 0.5) or 0
-            outer_dx = min(outer_dx, right_edge - cx)
-            local ring_start = cx + inner_dx
-            local ring_end = cx + outer_dx
-            local ring_len = ring_end - ring_start + 1
-            local erase_start = ring_end + 1
-            local erase_len = right_edge - erase_start + 1
-            local row_tr = cy_tr - dy
-            if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_tr, ring_len, 1, edge_color) end
-            if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, bg) end
-            if dy > 0 then
-                local row_br = cy_br + dy
-                if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_br, ring_len, 1, edge_color) end
-                if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, shadow_sc or bg) end
+        if r > 0 then
+            for dy = 0, r do
+                local outer_dx = floor(math.sqrt(max(0, r * r - dy * dy)) + 0.5)
+                local inner_dx = r_inner > 0
+                    and floor(math.sqrt(max(0, r_inner * r_inner - dy * dy)) + 0.5) or 0
+                outer_dx = min(outer_dx, right_edge - cx)
+                local ring_start = cx + inner_dx
+                local ring_end = cx + outer_dx
+                local ring_len = ring_end - ring_start + 1
+                local erase_start = ring_end + 1
+                local erase_len = right_edge - erase_start + 1
+                local row_tr = cy_tr - dy
+                if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_tr, ring_len, 1, edge_color) end
+                if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, bg) end
+                if dy > 0 then
+                    local row_br = cy_br + dy
+                    if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_br, ring_len, 1, edge_color) end
+                    if erase_len > 0 then bb:paintRect(erase_start, row_br, erase_len, 1, shadow_sc or bg) end
+                end
             end
         end
     end

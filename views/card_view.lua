@@ -343,6 +343,7 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
                     progress = card.percent and (card.percent / 100) or nil,
                     finished = (card.status == "complete") or (card.finished == true),
                     night = Screen.night_mode == true, flip = pal.flip, dark = pal.dark,
+                    rounded = Prefs.readBool(M.SETTING_ROUNDED, true),
                     shadow = soff,
                     shadow_color = soff > 0 and Colors.getColor("shadow", CoverFrame.SHADOW_GRAY) or nil,
                 })

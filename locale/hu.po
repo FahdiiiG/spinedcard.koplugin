@@ -1056,3 +1056,9 @@ msgstr "Meglévő kiemelések frissítése"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "%d / %d kiemelés frissítve formázással."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Akkor érvényes, ha a „Valódi könyvborító” ki van kapcsolva. Bekapcsolva használja a Borító alakja > Borító széle opciót."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "Sötét kártyán a keretet majdnem feketével rajzolja fehér helyett. Szükséges: „Borítókeret” be (és „Valódi könyvborító” ki)."

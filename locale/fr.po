@@ -1056,3 +1056,9 @@ msgstr "Actualiser les surlignages existants"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "%d surlignages sur %d mis à jour avec le formatage."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "S'applique lorsque « Couverture de livre réel » est désactivée. Sinon, utilisez Forme de couverture > Bord de couverture."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "Lorsque la carte est sombre, dessine le cadre en quasi-noir au lieu de blanc. Nécessite « Bord de couverture » activé (et « Couverture de livre réel » désactivée)."

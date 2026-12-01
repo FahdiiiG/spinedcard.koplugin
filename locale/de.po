@@ -1056,3 +1056,9 @@ msgstr "Vorhandene Markierungen aktualisieren"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "%d von %d Markierungen mit Formatierung aktualisiert."
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "Gilt, wenn „Echtes Buchcover“ aus ist. Wenn aktiv, verwenden Sie Coverform > Coverkante."
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "Bei dunkler Karte wird der Cover-Rahmen fast schwarz statt weiß gezeichnet. Benötigt „Cover-Rahmen“ ein (und „Echtes Buchcover“ aus)."

@@ -1056,3 +1056,9 @@ msgstr "刷新现有高亮"
 
 msgid "Updated %d of %d highlights with formatting."
 msgstr "已为 %d / %d 条高亮更新格式。"
+
+msgid "Applies when \"Real book cover\" is off. When \"Real book cover\" is on, use Cover shape > Cover edge instead."
+msgstr "仅在关闭“实体书封面”时生效。开启时请使用“封面形状 > 封面边缘”。"
+
+msgid "When the card is dark, draw the cover frame in near-black instead of white, so it stays subtle. Needs \"Cover border\" to be on (and \"Real book cover\" off)."
+msgstr "深色卡片下将封面边框绘制为近黑色而非白色。需开启“封面边框”（并关闭“实体书封面”）。"
