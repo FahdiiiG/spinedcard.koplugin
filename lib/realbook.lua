@@ -420,9 +420,10 @@ local function render(cover_bb, box_w, box_h, opts)
         local scx = sx + cover_w - r
         local scy_tr = sy + r
         local scy_br = sy + cover_h - 1 - r
-        -- Right-side vertical shadow body (tapered at the top-right)
-        for y_row = cover_y + r, scy_br do
-            local lead = min(soff, y_row - (cover_y + r) + 1)
+        -- Right-side vertical shadow body (starts below the top-right curve
+        -- at sy + r and tapers smoothly out to soff px)
+        for y_row = scy_tr, scy_br do
+            local lead = min(soff, y_row - scy_tr + 1)
             local rx_end = cover_x + cover_w - 1 + lead
             local rx_start = cover_x + cover_w - r
             if rx_end >= rx_start then
@@ -436,10 +437,10 @@ local function render(cover_bb, box_w, box_h, opts)
                 bb:paintRect(scx, scy_br + dy, dx + 1, 1, sc)
             end
         end
-        -- Bottom horizontal shadow strip (slanted at bottom-left)
+        -- Bottom horizontal shadow strip (slanted at 30 deg, parallel to spine)
         for dy_bot = 0, soff - 1 do
             local y_row = cover_y + cover_h + dy_bot
-            local lx = cover_x + dy_bot
+            local lx = cover_x + floor((dy_bot + 1) * 1.732)
             local rx = scx - 1
             if rx >= lx then
                 bb:paintRect(lx, y_row, rx - lx + 1, 1, sc)
