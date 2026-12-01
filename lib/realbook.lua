@@ -381,11 +381,12 @@ local function render(cover_bb, box_w, box_h, opts)
         img_h = floor(cover_bb:getHeight() * scale)
     end
     local pct = get("cover_scale_pct") / 100
-    local cover_w = max(1, floor(img_w * pct))
-    local cover_h = max(1, floor(img_h * pct))
+    local soff = max(0, floor(tonumber(opts.shadow) or 0))
+    local cover_w = max(1, floor((img_w - soff) * pct))
+    local cover_h = max(1, floor((img_h - soff) * pct))
 
-    local total_w = strip_w + cover_w
-    local total_h = l_total + cover_h
+    local total_w = strip_w + cover_w + soff
+    local total_h = l_total + cover_h + soff
     local cover_x, cover_y = strip_w, l_total
 
     local ok_dev, Device = pcall(require, "device")
@@ -398,6 +399,38 @@ local function render(cover_bb, box_w, box_h, opts)
     end
     local bb = Blitbuffer.new(total_w, total_h, bb_type)
     bb:paintRect(0, 0, total_w, total_h, bg)
+
+    local style = get("edge_style")
+    local ot = style == "off" and 0 or (style == "thin" and page_thick or page_thick * 2)
+    local base = max(ot, page_thick)
+    local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
+
+    -- Silhouette drop shadow behind the cover body only (never behind the
+    -- top page stack or angled spine bottom-left), with rounded right corners.
+    if soff > 0 then
+        local sc = opts.shadow_color or C("GRAY_7")
+        if follow and night then
+            sc = sc.invert and sc:invert() or Blitbuffer.Color8(0xFF - (sc.a or 0))
+        end
+        local sx = cover_x + soff
+        local sy = cover_y + soff
+        local scx = sx + cover_w - r
+        local scy_tr = sy + r
+        local scy_br = sy + cover_h - 1 - r
+        bb:paintRect(sx, sy, cover_w - r, cover_h, sc)
+        if scy_br >= scy_tr then
+            bb:paintRect(scx, scy_tr, r, scy_br - scy_tr + 1, sc)
+        end
+        for dy = 0, r do
+            local dx = min(r - 1, floor(math.sqrt(max(0, r * r - dy * dy)) + 0.5))
+            if dx > 0 then
+                bb:paintRect(scx, scy_tr - dy, dx + 1, 1, sc)
+                if dy > 0 then
+                    bb:paintRect(scx, scy_br + dy, dx + 1, 1, sc)
+                end
+            end
+        end
+    end
 
     local scaled = cover_bb:scale(cover_w, cover_h)
     if follow and night then scaled:invert() end   -- shown natural after the panel inverts
@@ -412,10 +445,6 @@ local function render(cover_bb, box_w, box_h, opts)
     -- is the complement there). "off" paints no edge but keeps the rounded
     -- corners.
     do
-        local style = get("edge_style")
-        local ot = style == "off" and 0 or (style == "thin" and page_thick or page_thick * 2)
-        local base = max(ot, page_thick)
-        local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
         local r_inner = max(0, r - ot)
         local cx = cover_x + cover_w - r
         local cy_tr = cover_y + r
@@ -575,10 +604,11 @@ local function render(cover_bb, box_w, box_h, opts)
         bgstrip:free()
     end
 
-    -- Page lines above the cover.
+    -- Page lines above the cover (clamped inside the rounded top-right corner).
     do
         local color = lineColor()
         local fixed_len = max(1, floor(cover_w * get("line_len_pct") / 100))
+        local max_right = cover_x + cover_w - max(ot, floor(r * 0.6))
         for i = 1, num_lines do
             local by = cover_y - page_thick - page_gap - (i - 1) * line_step
             local row_in_cut = by - label_y
@@ -590,7 +620,7 @@ local function render(cover_bb, box_w, box_h, opts)
                 line_start = label_x + strip_w
             end
             local this_len = (i == num_lines) and (fixed_len + 1) or fixed_len
-            local draw_len = min(this_len, cover_x + cover_w - line_start)
+            local draw_len = min(this_len, max_right - line_start)
             local c = (i == num_lines) and C("GRAY_2") or col(color)
             if draw_len > 0 then paintRoundedLine(bb, line_start, by, draw_len, page_thick, c) end
         end

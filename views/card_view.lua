@@ -343,6 +343,8 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
                     progress = card.percent and (card.percent / 100) or nil,
                     finished = (card.status == "complete") or (card.finished == true),
                     night = Screen.night_mode == true, flip = pal.flip, dark = pal.dark,
+                    shadow = soff,
+                    shadow_color = soff > 0 and Colors.getColor("shadow", CoverFrame.SHADOW_GRAY) or nil,
                 })
                 if rb then
                     bb:free()
@@ -355,7 +357,7 @@ local function buildCover(card, max_w, max_h, pal, shadow_offset, restore)
                         original_in_nightmode = not RealBook.followsNightMode(),
                     }
                     rimg:getSize()
-                    return rimg, rw, rh
+                    return rimg, rw, rh, soff > 0
                 end
             end
             local scale = math.min(box_w / bb:getWidth(), box_h / bb:getHeight())
@@ -1493,10 +1495,12 @@ function M.build(card, opts)
         local cover_max_h_c = math.max(S(120), available_h - text_h_c - grid_h - gap1 - gap2 - shadow_off_c
                                                  - strip_reserve_c - rating_reserve_c)
         local cover_restore_c = wallpaper_bg and Wallpaper.restore or nil
-        local cover_c, cover_w_c, cover_h_c = buildCover(
+        local cover_c, cover_w_c, cover_h_c, builtin_shadow_c = buildCover(
             card, available_w - shadow_off_c, cover_max_h_c, pal, shadow_off_c, cover_restore_c)
+        local ext_shadow_c = (show_cover_shadow_c and not builtin_shadow_c) and shadow_off_c or 0
+        local book_w_c = cover_w_c - (builtin_shadow_c and shadow_off_c or 0)
 
-        local reach_w = cover_w_c + (show_cover_shadow_c and shadow_off_c or 0)
+        local reach_w = cover_w_c + ext_shadow_c
         local text_max_w_c = reach_w - (backdrop_active and 2 * TEXT_BACKDROP_PAD_H or 0)
         text_blocks_c, quote_index_c = buildTextBlocks(text_max_w_c, true)
 
@@ -1505,11 +1509,11 @@ function M.build(card, opts)
         local text_inset_c = backdrop_active and TEXT_BACKDROP_PAD_H or 0
         local text_left_c = cover_left_c + text_inset_c
 
-        if show_cover_shadow_c then
+        if ext_shadow_c > 0 then
             local radius = Prefs.readBool(M.SETTING_ROUNDED, true) and S(4) or 0
             local shadow = CoverFrame.Shadow:new{
                 width = cover_w_c, height = cover_h_c,
-                offset = shadow_off_c, radius = radius,
+                offset = ext_shadow_c, radius = radius,
                 bg = pal.bg, restore = cover_restore_c,
                 color = Colors.getColor("shadow", CoverFrame.SHADOW_GRAY),
             }
@@ -1517,9 +1521,9 @@ function M.build(card, opts)
         end
         place(cover_c, cover_left_c, cover_top_c)
 
-        local y = cover_top_c + cover_h_c + (show_cover_shadow_c and shadow_off_c or 0)
+        local y = cover_top_c + cover_h_c + ext_shadow_c
         if strip_h > 0 then
-            local strip_c = buildProgressStrip(cover_w_c - 2 * text_inset_c)
+            local strip_c = buildProgressStrip(book_w_c - 2 * text_inset_c)
             if strip_c then
                 y = y + S(4)
                 place(strip_c, cover_left_c + text_inset_c, y)
@@ -1737,7 +1741,9 @@ function M.build(card, opts)
     local cover_max_h = math.max(S(80), content_bottom - cover_top - text_h - (quote_reserve > 0 and 0 or text_block_gap) - shadow_off - quote_reserve
                                  - (strip_h > 0 and (strip_h + S(12)) or 0))
     local cover_restore = wallpaper_bg and Wallpaper.restore or nil
-    local cover, cover_w, cover_h = buildCover(card, left_w - shadow_off, cover_max_h, pal, shadow_off, cover_restore)
+    local cover, cover_w, cover_h, builtin_shadow = buildCover(card, left_w - shadow_off, cover_max_h, pal, shadow_off, cover_restore)
+    local ext_shadow = (show_cover_shadow and not builtin_shadow) and shadow_off or 0
+    local book_w = cover_w - (builtin_shadow and shadow_off or 0)
 
     -- Progress strip, exactly as wide as the cover, two lines on one grid:
     --   chapter read/total (left) | book read/total (left)
@@ -1745,7 +1751,7 @@ function M.build(card, opts)
     local strip
     if strip_h > 0 then
         local inset = backdrop_active and TEXT_BACKDROP_PAD_H or 0
-        strip = buildProgressStrip(cover_w - 2 * inset)
+        strip = buildProgressStrip(book_w - 2 * inset)
     end
 
     -- The statistics column spans exactly the height of cover + progress
@@ -1753,8 +1759,8 @@ function M.build(card, opts)
     -- (or the cover's own bottom, drop shadow included, with no strip). If
     -- the rows don't fit at the nominal size, the stat fonts are shrunk step
     -- by step until they do; any slack is spread evenly between the rows.
-    local cover_bottom = cover_top + cover_h + (show_cover_shadow and shadow_off or 0)
-    local strip_y = cover_top + cover_h + shadow_off + S(4)
+    local cover_bottom = cover_top + cover_h + ext_shadow
+    local strip_y = cover_top + cover_h + ext_shadow + S(4)
     local stats_bottom_target = cover_bottom - (backdrop_active and TEXT_BACKDROP_PAD_V or 0)
     local stats_h = math.max(0, stats_bottom_target - stats_top)
 
@@ -1793,7 +1799,7 @@ function M.build(card, opts)
     -- Column sits a short, fixed distance right of the cover (shadow
     -- included) instead of being pushed against the right margin.
     local stats_x = pad_x - (backdrop_active and TEXT_BACKDROP_PAD_H or 0) + cover_w
-                    + (show_cover_shadow and shadow_off or 0) + S(16)
+                    + ext_shadow + S(16)
     stats_x = math.min(stats_x, W - pad_x - right_w)
     -- Rating: five star icons (filled = rating, outline = the rest; drawn as
     -- SVG icons so no font needs the star glyphs), in the same row as the
@@ -1802,7 +1808,7 @@ function M.build(card, opts)
     -- height, capped so five stars always fit in the space right of the strip.
     local rating_cell
     if Prefs.readBool(M.SETTING_RATING, true) and Prefs.read(M.SETTING_LAYOUT, "side") ~= "centered" then
-        local free_w = W - pad_x - (pad_x + cover_w + (show_cover_shadow and shadow_off or 0)) - S(8)
+        local free_w = W - pad_x - (pad_x + cover_w + ext_shadow) - S(8)
         -- Stars follow every text shrink: scaled by how far the stats column's
         -- fonts had to shrink (ratio < 1 when a tall quote area makes the cover
         -- smaller), and never taller than the strip as it is really drawn (its
@@ -1857,12 +1863,12 @@ function M.build(card, opts)
     local cover_left = pad_x - (backdrop_active and TEXT_BACKDROP_PAD_H or 0)
 
     -- Cover drop shadow (painted first so the cover sits on top).
-    if show_cover_shadow then
+    if ext_shadow > 0 then
         local radius = Prefs.readBool(M.SETTING_ROUNDED, true) and S(4) or 0
         local shadow = CoverFrame.Shadow:new{
             width  = cover_w,
             height = cover_h,
-            offset = shadow_off,
+            offset = ext_shadow,
             radius = radius,
             bg     = pal.bg,
             restore = cover_restore,
@@ -1888,7 +1894,7 @@ function M.build(card, opts)
         local sh = strip and strip:getSize().h or rh
         local ry = strip_y + math.floor((sh - rh) / 2)
         -- Rating box = the space right of the strip, up to the right margin.
-        local box_x = pad_x + cover_w + (show_cover_shadow and shadow_off or 0)
+        local box_x = pad_x + cover_w + ext_shadow
         local box_w = W - pad_x - box_x
         placeText(rating_cell, box_x + math.floor((box_w - rating_cell:getSize().w) / 2), ry)
         y = math.max(y, ry + rh + S(4))
