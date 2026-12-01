@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+- **Centered layout**: Added the two-line progress strip and five-star rating below the cover in the centered layout (previously side layout only).
+- **File-manager sleep**: Preserved cached chapter page progress (`chapter_pages_read`, `chapter_pages_total`, `chapter_pages_left`) when rebuilding from file-manager sleep.
+- **Fonts menu**: Removed the redundant `"Custom font name (type manually)"` option; `Font: <name>`, `Font size`, and `Reset to default` remain.
+- **Translations**: Synced all missing plugin UI strings across all 9 `locale/*.po` files.
+- **Tooling & hygiene**: Added LF line-ending rules in `.gitattributes`, `.luacheckrc`, and pure-LuaJIT tests (`tests/run_tests.lua`).
+
 ## 1.0.1
 - Plugin is now its own plugin: folder `spinedcard.koplugin`, internal name `spinedcard`, shown as "Spined Card" in the plugin list, the Tools menu, the sleep-screen list and the About screen.
 - The updater now uses `spinedcard.koplugin` and its own user-agent, so store front / plugin managers no longer match it to the original Book card.

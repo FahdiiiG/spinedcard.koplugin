@@ -314,13 +314,13 @@ Prefixes: `bookcard_show_progress_strip`, `bookcard_show_rating`, `bookcard_real
 
 ## Known limitations
 
-- **Translations:** the new strings (for example "Show progress under cover", "Show rating", everything in "Real book cover") are not in any `.po` file yet, so they appear in English in every language. Pull requests with translations are welcome.
+- **Translations:** all new UI strings are present in `locale/*.po`, though non-English `.po` files still need translated `msgstr` entries (currently falling back to English). Pull requests with translations are welcome.
 - **Series format:** the series line no longer goes through the translatable `{series} / #{index}` template, so a translated series template is ignored.
 - **Chapter numbers:** none are shown by design.
 - **Strip duplicates stats:** the strip's pages/percentage partly repeat the right-hand Progress and Pages statistics; turn the strip off if you prefer one or the other.
-- **Side layout only:** the strip, rating and reserved quote space are side-layout features; the centered layout still sizes itself around the quote.
+- **Reserved quote space:** side-layout only; the centered layout still sizes the cover around the quote, though both layouts now show the progress strip and star rating.
 - **Tall quote reserves** (e.g. 10 lines) make the cover noticeably smaller; the stats column shrinks to match. Lower the limit for a bigger cover.
-- **Chapter data** needs the book's table of contents and an open book; otherwise the chapter side repeats the book's numbers.
+- **Chapter data** needs the book's table of contents and an open book (or a cached snapshot from when the book was open); otherwise the chapter side repeats the book's numbers.
 - **Not tested** on every device, firmware or KOReader version, or in e-ink "dark mode" panels other than the author's.
 - **Real-book cover** has no drop shadow.
 
