@@ -405,8 +405,11 @@ local function render(cover_bb, box_w, box_h, opts)
     local base = max(ot, page_thick)
     local r = max(base, min(base * 4, floor(min(cover_w, cover_h) / 4)))
 
-    -- Silhouette drop shadow behind the cover body only (never behind the
-    -- top page stack or angled spine bottom-left), with rounded right corners.
+    -- Silhouette drop shadow behind the cover body only:
+    -- - Top-right tapers in smoothly from (cover_x + cover_w, cover_y + soff)
+    --   so no grey line sticks upward past the rounded top-right corner.
+    -- - Bottom-left slants inward from (cover_x, cover_y + cover_h) so no
+    --   flat horizontal bar sticks out under the angled spine.
     if soff > 0 then
         local sc = opts.shadow_color or C("GRAY_7")
         if follow and night then
@@ -417,17 +420,29 @@ local function render(cover_bb, box_w, box_h, opts)
         local scx = sx + cover_w - r
         local scy_tr = sy + r
         local scy_br = sy + cover_h - 1 - r
-        bb:paintRect(sx, sy, cover_w - r, cover_h, sc)
-        if scy_br >= scy_tr then
-            bb:paintRect(scx, scy_tr, r, scy_br - scy_tr + 1, sc)
+        -- Right-side vertical shadow body (tapered at the top-right)
+        for y_row = cover_y + r, scy_br do
+            local lead = min(soff, y_row - (cover_y + r) + 1)
+            local rx_end = cover_x + cover_w - 1 + lead
+            local rx_start = cover_x + cover_w - r
+            if rx_end >= rx_start then
+                bb:paintRect(rx_start, y_row, rx_end - rx_start + 1, 1, sc)
+            end
         end
+        -- Rounded bottom-right corner of shadow
         for dy = 0, r do
             local dx = min(r - 1, floor(math.sqrt(max(0, r * r - dy * dy)) + 0.5))
             if dx > 0 then
-                bb:paintRect(scx, scy_tr - dy, dx + 1, 1, sc)
-                if dy > 0 then
-                    bb:paintRect(scx, scy_br + dy, dx + 1, 1, sc)
-                end
+                bb:paintRect(scx, scy_br + dy, dx + 1, 1, sc)
+            end
+        end
+        -- Bottom horizontal shadow strip (slanted at bottom-left)
+        for dy_bot = 0, soff - 1 do
+            local y_row = cover_y + cover_h + dy_bot
+            local lx = cover_x + dy_bot
+            local rx = scx - 1
+            if rx >= lx then
+                bb:paintRect(lx, y_row, rx - lx + 1, 1, sc)
             end
         end
     end
