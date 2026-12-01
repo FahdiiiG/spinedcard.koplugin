@@ -411,16 +411,18 @@ local function render(cover_bb, box_w, box_h, opts)
     -- no 2nd border), and slants parallel to the 30-deg spine at bottom-left.
     local shadow_sc = nil
     if soff > 0 then
-        local sc = C("GRAY_A")
+        local sc = opts.shadow_color or Blitbuffer.Color8(0x99)
         if follow and night then
             sc = sc.invert and sc:invert() or Blitbuffer.Color8(0xFF - (sc.a or 0))
         end
         shadow_sc = sc
         local cx_r = cover_x + cover_w - r
+        local cy_tr = cover_y + r
         local cy_br = cover_y + cover_h - 1 - r
-        -- Top-right slant (starts at cover_y) down to cy_br
-        for y_row = cover_y, cy_br do
-            local lead = min(soff, y_row - cover_y + 1)
+        -- Right-side shadow starts at cy_tr (where the rounded top-right
+        -- corner turns into the vertical right edge of the book)
+        for y_row = cy_tr, cy_br do
+            local lead = min(soff, y_row - cy_tr + 1)
             local rx_end = cover_x + cover_w - 1 + lead
             if rx_end >= cx_r then
                 bb:paintRect(cx_r, y_row, rx_end - cx_r + 1, 1, sc)
@@ -435,7 +437,7 @@ local function render(cover_bb, box_w, box_h, opts)
                 bb:paintRect(cx_r, y_row, dx + 1, 1, sc)
             else
                 local dy_bot = y_row - (cover_y + cover_h)
-                local lx = cover_x + floor(dy_bot * 1.732)
+                local lx = cover_x + floor((dy_bot + 1) * 1.732)
                 local rx = cx_r + dx
                 if rx >= lx then
                     bb:paintRect(lx, y_row, rx - lx + 1, 1, sc)
@@ -488,7 +490,7 @@ local function render(cover_bb, box_w, box_h, opts)
             local erase_len = right_edge - erase_start + 1
             local row_tr = cy_tr - dy
             if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_tr, ring_len, 1, edge_color) end
-            if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, shadow_sc or bg) end
+            if erase_len > 0 then bb:paintRect(erase_start, row_tr, erase_len, 1, bg) end
             if dy > 0 then
                 local row_br = cy_br + dy
                 if edge_color and ring_len > 0 then bb:paintRect(ring_start, row_br, ring_len, 1, edge_color) end
